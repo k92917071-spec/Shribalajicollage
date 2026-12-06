@@ -1,2114 +1,1043 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e1b4b" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>Shri Balaji College, Pacheri Bari — Batch 2018–21 Reunion App | Designed by Ajay Yadav</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Devanagari -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script>
-    (function () {
-      var emoji = { 'qr-code': '▦', 'message-circle': '💬', 'message-square': '💬', 'users': '👥', 'sparkles': '✨', 'sliders': '🎛', 'shield-check': '🛡', 'shield': '🛡', 'share-2': '🔗', 'send': '➤', 'search': '🔍', 'moon': '🌙', 'sun': '☀', 'megaphone': '📢', 'map-pin': '📍', 'layout-grid': '▦', 'indian-rupee': '₹', 'home': '🏠', 'chevron-right': '›', 'check-circle-2': '✅', 'camera': '📷', 'calendar-heart': '📅', 'bell-ring': '🔔', 'bar-chart-2': '📊', 'activity': '📈' };
-      var stub = { createIcons: function () {} };
-      var fallback = { createIcons: function () {
-        document.querySelectorAll('i[data-lucide]').forEach(function (el) {
-          var sp = document.createElement('span');
-          sp.className = el.className + ' inline-flex items-center justify-center leading-none';
-          sp.style.fontSize = '15px';
-          sp.textContent = emoji[el.getAttribute('data-lucide')] || '•';
-          el.parentNode.replaceChild(sp, el);
-        });
-      } };
-      window.lucide = stub;
-      var srcs = ['https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js', 'https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/umd/lucide.min.js', 'https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js'];
-      var i = 0;
-      function next() {
-        if (i >= srcs.length) { window.lucide = fallback; fallback.createIcons(); return; }
-        var sc = document.createElement('script');
-        sc.src = srcs[i++];
-        sc.onload = function () {
-          if (window.lucide && window.lucide !== stub && window.lucide.createIcons) { window.lucide.createIcons(); } else { next(); }
-        };
-        sc.onerror = next;
-        document.head.appendChild(sc);
-      }
-      next();
-    })();
-  </script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    html, body { height: 100%; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
-    #phoneFrame { height: 100vh; height: 100dvh; }
-    input, select, textarea { font-size: 16px; }
-    .animate-screen {
-      animation: popIn 0.22s ease-out forwards;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>Shri Balaji College, Pacheri Bari — Batch 2018–21 Reunion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{background:#e8e8e6;font-family:Inter,'Noto Sans Devanagari',system-ui,-apple-system,sans-serif;color:#0a0a0a;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+#app{--bg:#fff;--bg2:#f5f5f3;--ink:#0a0a0a;--mute:#6b6b68;--line:#e3e3df;--acc:#d6001c;--ok:#0a7d4b;--warn:#a85f00;
+  max-width:480px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
+#app.dark{--bg:#0c0c0d;--bg2:#161617;--ink:#f3f3f1;--mute:#98988f;--line:#29292b;--acc:#ff4b5c;--ok:#35c98a;--warn:#e8a23a}
+@media(min-width:481px){#app{box-shadow:0 0 0 1px #d4d4d0}}
+header{padding:max(env(safe-area-inset-top),12px) 16px 12px;border-bottom:1px solid var(--line);background:var(--bg);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:36px;height:36px;border-radius:8px;background:var(--acc);color:#fff;font-weight:800;font-size:11px;letter-spacing:-.02em;display:grid;place-items:center;flex-shrink:0}
+.ttl{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.sub{font-size:11.5px;color:var(--mute);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hbtns{display:flex;gap:6px;margin-left:auto;flex-shrink:0}
+.ib{width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;padding:0}
+.ib.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.adminbar{margin-top:10px;padding:8px 10px;border:1px solid var(--acc);border-radius:8px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--acc);font-weight:600}
+.adminbar button{background:none;border:0;color:var(--acc);font-weight:700;font-size:11.5px;text-decoration:underline;padding:0;cursor:pointer}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 28px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom);flex-shrink:0}
+nav button{flex:1;background:none;border:0;border-top:2px solid transparent;color:var(--mute);padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;cursor:pointer}
+nav button.on{color:var(--ink);border-top-color:var(--acc)}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.lbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.big{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.h2{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:0}
+.mute{color:var(--mute)}.sm{font-size:12px}.xs{font-size:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
+.btn.full{width:100%}.btn.s{padding:7px 10px;font-size:12px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.danger{background:transparent;color:var(--acc);border-color:var(--acc)}
+.inp{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px;outline:none}
+.inp:focus{border-color:var(--ink)}
+textarea.inp{resize:none;line-height:1.45}
+.fl{display:block;font-size:11px;font-weight:600;color:var(--mute);margin:12px 0 5px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;padding:10px 4px;background:transparent;border:0;color:var(--mute);font-weight:600;font-size:12.5px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.pill{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--acc);border-color:var(--acc)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.li{padding:12px 0;border-bottom:1px solid var(--line)}.li:last-child{border-bottom:0;padding-bottom:0}.li:first-child{padding-top:0}
+.av{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--bg2);flex-shrink:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+.cell b{display:block;font-size:22px;letter-spacing:-.03em}
+.opt{position:relative;overflow:hidden;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;padding:11px 12px;background:var(--bg);color:var(--ink);margin-top:8px;cursor:pointer;font-size:13px}
+.opt.on{border-color:var(--ink)}
+.opt i{position:absolute;inset:0 auto 0 0;background:var(--bg2);z-index:0}
+.opt.on i{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.opt span{position:relative;z-index:1}
+.tag{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.chip{font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--bg2);color:var(--mute)}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink);font-weight:600;font-size:12px;cursor:pointer;text-decoration:underline}
+#sheetBackdrop{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex;align-items:flex-end}
+#sheetBackdrop.hidden{display:none}
+#sheetCard{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.fade{animation:fd .18s ease-out}@keyframes fd{from{opacity:0}to{opacity:1}}
+#toast{position:absolute;left:16px;right:16px;bottom:78px;z-index:50;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .25s}
+#toast.show{opacity:1}
+#toast span{background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:8px}
+.qrbox{background:#fff;padding:10px;border-radius:8px;border:1px solid var(--line);width:200px;height:200px;margin:0 auto}
+.qrbox img,.qrbox svg{width:100%;height:100%;object-fit:contain;display:block}
+.hidden{display:none!important}
+</style>
 </head>
-<body class="bg-slate-200 text-slate-900 selection:bg-indigo-200 selection:text-indigo-950">
-
-  <div id="phoneFrame" class="w-full max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 overflow-hidden flex flex-col relative sm:shadow-2xl transition-colors duration-300">
-
-        <!-- Simulated Live Push Notification Banner -->
-        <div id="livePushBanner" class="hidden absolute top-16 left-3 right-3 z-50 bg-slate-900/95 backdrop-blur-md text-white p-3 rounded-2xl shadow-2xl border border-amber-400/60 animate-screen">
-          <div class="flex items-start gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-amber-400 text-indigo-950 flex items-center justify-center shrink-0 font-bold">
-              <i data-lucide="bell-ring" class="w-4 h-4"></i>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Live Update • Shri Balaji College</span>
-                <button onclick="document.getElementById('livePushBanner').classList.add('hidden')" class="text-slate-400 text-xs">✕</button>
-              </div>
-              <p id="pushTitle" class="font-bold text-xs truncate mt-0.5">Announcement Broadcast</p>
-              <p id="pushSubtitle" class="text-[11px] text-slate-300 line-clamp-2">Updated for all Batch 2018–21 students.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- App Glassmorphic Header -->
-        <header class="bg-gradient-to-br from-indigo-950 via-indigo-900 to-indigo-950 text-white px-4 pt-[max(env(safe-area-inset-top),14px)] pb-3.5 rounded-b-3xl shadow-md shrink-0 z-10 border-b border-white/10">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-indigo-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow">
-                18·21
-              </div>
-              <div class="min-w-0">
-                <h1 class="font-display font-extrabold text-[13px] leading-tight line-clamp-2">Shri Balaji College, Pacheri Bari</h1>
-                <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-indigo-200">
-                  <span>Batch 2018–21</span>
-                  <span>•</span>
-                  <span id="headerStatusPill" class="px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-300 font-extrabold border border-amber-400/30">
-                    ◐ TENTATIVE
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Header Quick Actions -->
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="toggleLanguage()" class="px-2 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-extrabold text-amber-300 border border-white/15">
-                <span id="phoneLangBadge">हिं</span>
-              </button>
-              <button id="themeBtn" onclick="toggleDarkMode()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition" title="Dark / Light">
-                <i data-lucide="moon" class="w-4 h-4"></i>
-              </button>
-              <button id="adminShieldBtn" onclick="toggleRole()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition" title="Admin">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-              </button>
-              <button onclick="openQrPassModal()" class="p-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 shadow-sm transition" title="My QR Entry Pass">
-                <i data-lucide="qr-code" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Organizer Mode Active Strip -->
-          <div id="organizerStrip" class="hidden mt-2.5 px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-between text-[11px] text-amber-200">
-            <span class="flex items-center gap-1.5 font-semibold">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span data-i18n="adminStrip">Organizer Mode Active (No-Code Controls)</span>
-            </span>
-            <button onclick="switchTab('track')" class="underline font-bold text-amber-300">Open Panel →</button>
-          </div>
-        </header>
-
-        <!-- Main Scrollable Screen Body -->
-        <main id="screenContent" class="flex-1 overflow-y-auto no-scrollbar px-4 py-3.5 space-y-3.5 pb-6">
-          <!-- Injected dynamically -->
-        </main>
-
-        <!-- Bottom Toast Feedback -->
-        <div id="appToast" class="pointer-events-none opacity-0 transition-all duration-300 absolute bottom-20 left-4 right-4 z-30 flex justify-center">
-          <div class="bg-slate-900 dark:bg-amber-400 text-white dark:text-indigo-950 text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-indigo-950"></i>
-            <span id="appToastText">Saved!</span>
-          </div>
-        </div>
-
-        <!-- 5-Tab Thumb-Friendly Bottom Navigation -->
-        <nav class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 pt-2 pb-[max(env(safe-area-inset-bottom),8px)] flex items-center justify-around shrink-0 z-20">
-          <button onclick="switchTab('home')" data-tab="home" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-indigo-600 dark:text-amber-400 font-bold transition">
-            <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
-            <span class="text-[10px]" data-i18n="tabHome">Home</span>
-          </button>
-          <button onclick="switchTab('students')" data-tab="students" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 font-medium transition">
-            <i data-lucide="users" class="w-5 h-5 mb-0.5"></i>
-            <span class="text-[10px]" data-i18n="tabStudents">Students</span>
-          </button>
-          <button onclick="switchTab('chat')" data-tab="chat" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 font-medium transition relative">
-            <span id="chatUnreadDot" class="absolute top-1 right-3.5 w-2 h-2 rounded-full bg-emerald-500"></span>
-            <i data-lucide="message-circle" class="w-5 h-5 mb-0.5"></i>
-            <span class="text-[10px]" data-i18n="tabChat">Chat</span>
-          </button>
-          <button onclick="switchTab('funds')" data-tab="funds" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 font-medium transition">
-            <i data-lucide="indian-rupee" class="w-5 h-5 mb-0.5"></i>
-            <span class="text-[10px]" data-i18n="tabFunds">Funds</span>
-          </button>
-          <button onclick="switchTab('track')" data-tab="track" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 font-medium transition relative">
-            <span id="adminIndicatorDot" class="hidden absolute top-1 right-3.5 w-2 h-2 rounded-full bg-amber-500"></span>
-            <i data-lucide="layout-grid" class="w-5 h-5 mb-0.5"></i>
-            <span class="text-[10px]" data-i18n="tabTrack">Track+</span>
-          </button>
-        </nav>
-
-        <!-- Bottom Sheet Modal Overlay (Student Profile, UPI Pay, QR Pass) -->
-        <div id="sheetBackdrop" class="hidden absolute inset-0 bg-slate-950/75 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this) closeModal()">
-          <div id="sheetCard" class="bg-white dark:bg-slate-900 w-full max-h-[89%] overflow-y-auto no-scrollbar rounded-3xl p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-800 animate-screen">
-            <!-- Dynamic modal content -->
-          </div>
-        </div>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="mark">18·21</div>
+      <div style="min-width:0">
+        <div class="ttl">Shri Balaji College</div>
+        <div class="sub"><span>Pacheri Bari · Batch 2018–21</span><span id="statusPill"></span></div>
       </div>
+      <div class="hbtns">
+        <button class="ib" id="langBtn" onclick="toggleLanguage()" aria-label="Language">हिं</button>
+        <button class="ib" id="themeBtn" onclick="toggleDarkMode()" aria-label="Theme"></button>
+        <button class="ib" id="adminBtn" onclick="toggleRole()" aria-label="Admin"></button>
+      </div>
+    </div>
+    <div id="adminBar" class="adminbar hidden">
+      <span>Organizer mode</span>
+      <span><button onclick="openSettingsForm()">Event settings</button> &nbsp; <button onclick="setAdmin(false)">Logout</button></span>
+    </div>
+  </header>
 
-  <script type="module">
-    // ===== FIREBASE CONFIG: apni keys yahan paste karein (README/steps dekhein) =====
-    const firebaseConfig = {
-      apiKey: "PASTE_API_KEY",
-      authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-      projectId: "PASTE_PROJECT_ID",
-      appId: "PASTE_APP_ID"
+  <main id="screen"></main>
+
+  <div id="toast"><span id="toastText"></span></div>
+
+  <nav id="nav">
+    <button data-tab="home" onclick="switchTab('home')"></button>
+    <button data-tab="students" onclick="switchTab('students')"></button>
+    <button data-tab="notices" onclick="switchTab('notices')"></button>
+    <button data-tab="funds" onclick="switchTab('funds')"></button>
+    <button data-tab="event" onclick="switchTab('event')"></button>
+  </nav>
+
+  <div id="sheetBackdrop" class="hidden" onclick="if(event.target===this)closeModal()"><div id="sheetCard"></div></div>
+</div>
+
+<script type="module">
+// ===== FIREBASE CONFIG: apni keys yahan paste karein =====
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  appId: "PASTE_APP_ID"
+};
+// =========================================================
+if (firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf('PASTE') !== 0) {
+  try {
+    const V = '10.12.2';
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const db = fs.getFirestore(initializeApp(firebaseConfig));
+    const err = e => console.error('Firestore:', e);
+    window.cloud = {
+      onMeta: cb => fs.onSnapshot(fs.doc(db, 'app', 'meta'), s => cb(s.exists() ? s.data() : null), err),
+      onStudents: cb => fs.onSnapshot(fs.doc(db, 'app', 'students'), s => cb(s.exists() ? s.data().list : null), err),
+      onPhotos: cb => fs.onSnapshot(fs.collection(db, 'photos'), s => { const m = {}; s.forEach(d => { m[d.id] = d.data().data; }); cb(m); }, err),
+      onChat: cb => fs.onSnapshot(fs.query(fs.collection(db, 'chat'), fs.orderBy('ts', 'desc'), fs.limit(100)), s => cb(s.docs.map(d => Object.assign({ id: d.id }, d.data()))), err),
+      onEmails: cb => fs.onSnapshot(fs.collection(db, 'emails'), s => { const m = {}; s.forEach(d => { m[d.id] = d.data().email; }); cb(m); }, err),
+      setMeta: d => fs.setDoc(fs.doc(db, 'app', 'meta'), d),
+      setStudents: list => fs.setDoc(fs.doc(db, 'app', 'students'), { list: list }),
+      setPhoto: (id, data) => fs.setDoc(fs.doc(db, 'photos', String(id)), { data: data }),
+      delPhoto: id => fs.deleteDoc(fs.doc(db, 'photos', String(id))),
+      delChat: id => fs.deleteDoc(fs.doc(db, 'chat', String(id))),
+      addChat: m => fs.addDoc(fs.collection(db, 'chat'), Object.assign({}, m, { ts: Date.now() })),
+      setEmail: (id, email, name) => fs.setDoc(fs.doc(db, 'emails', String(id)), { email: email, name: name, ts: Date.now() })
     };
-    // ================================================================================
-    if (firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf('PASTE') !== 0) {
-      try {
-        const V = '10.12.2';
-        const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-        const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
-        const db = fs.getFirestore(initializeApp(firebaseConfig));
-        const err = e => console.error('Firestore:', e);
-        window.cloud = {
-          onMeta: cb => fs.onSnapshot(fs.doc(db, 'app', 'meta'), s => cb(s.exists() ? s.data() : null), err),
-          onStudents: cb => fs.onSnapshot(fs.doc(db, 'app', 'students'), s => cb(s.exists() ? s.data().list : null), err),
-          onPhotos: cb => fs.onSnapshot(fs.collection(db, 'photos'), s => { const m = {}; s.forEach(d => { m[d.id] = d.data().data; }); cb(m); }, err),
-          onChat: cb => fs.onSnapshot(fs.query(fs.collection(db, 'chat'), fs.orderBy('ts', 'desc'), fs.limit(200)), s => cb(s.docs.map(d => Object.assign({ id: d.id }, d.data())).reverse()), err),
-          setMeta: d => fs.setDoc(fs.doc(db, 'app', 'meta'), d),
-          setStudents: list => fs.setDoc(fs.doc(db, 'app', 'students'), { list: list }),
-          setPhoto: (id, data) => fs.setDoc(fs.doc(db, 'photos', String(id)), { data: data }),
-          delPhoto: id => fs.deleteDoc(fs.doc(db, 'photos', String(id))),
-          delChat: id => fs.deleteDoc(fs.doc(db, 'chat', String(id))),
-          addChat: m => fs.addDoc(fs.collection(db, 'chat'), Object.assign({}, m, { ts: Date.now() }))
-        };
-      } catch (e) { console.error('Firebase load failed, local mode:', e); }
-    }
-    window.cloudReady = true;
-    window.dispatchEvent(new Event('cloud-ready'));
-  </script>
+  } catch (e) { console.error('Firebase load failed, local mode:', e); }
+}
+window.cloudReady = true;
+window.dispatchEvent(new Event('cloud-ready'));
+</script>
 
-  <script>
-    // ========================================================
-    // 1. PERSISTENT APPLICATION STATE (Shri Balaji College)
-    // ========================================================
-    const STORAGE_KEY = 'sbc_pacheri_bari_reunion_2018_21_v1';
-    const DIRTY_KEY = 'sbc_students_dirty_v1';
-    const VOTE_KEY = 'sbc_my_votes_v1';
-    const ME_KEY = 'sbc_my_student_id_v1';
+<script>
+// ============ HELPERS ============
+const $ = id => document.getElementById(id);
+const h = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clean = (v, n) => { const s = String(v == null ? '' : v).replace(/[<>]/g, '').trim(); return n ? s.slice(0, n) : s; };
+const J = o => JSON.parse(JSON.stringify(o));
+const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
 
-    const presetAvatars = [
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&h=240&fit=crop&crop=face',
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&h=240&fit=crop&crop=face',
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=face',
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&h=240&fit=crop&crop=face',
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=240&h=240&fit=crop&crop=face',
-      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=240&h=240&fit=crop&crop=face'
-    ];
+const ICONS = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2.2.6 3.4 2.5 3.5 6"/>',
+  notice: '<path d="M4 10v4h3l7 4V6L7 10H4z"/><path d="M17.5 9a4 4 0 010 6"/>',
+  rupee: '<path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/>',
+  grid: '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+  moon: '<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+  qr: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 14h2v6h-4M14 18v2"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  pin: '<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>'
+};
+const ic = (n, s) => `<svg width="${s || 20}" height="${s || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
 
-    const initialData = {
-      eventStatus: 'TENTATIVE',
-      perHeadFee: 1500,
-      targetFund: 75000,
-      baseHistoricalFund: 42000, // From offline/early batch entries
-      currentUser: {
-        name: 'Ajay Yadav',
-        batch: 'Math',
-        rsvp: 'going',
-        guests: 1
-      },
-      polls: [
-        {
-          id: 'poll_date',
-          question: 'Confirm Reunion Date (Shri Balaji College Batch 2018–21)',
-          questionHi: 'रियूनियन की तारीख कन्फर्म करें (17 फरवरी 2027 या 20 फरवरी)',
-          options: [
-            { id: 'd1', label: '17 Feb 2027 (Wednesday)', votes: 36, voted: true },
-            { id: 'd2', label: '20 Feb 2027 (Saturday)', votes: 22, voted: false }
-          ]
-        },
-        {
-          id: 'poll_venue',
-          question: 'Preferred Venue Near Pacheri Bari / Pilani / Jhunjhunu',
-          questionHi: 'पचेरी बड़ी / पिलानी / झुंझुनू के पास पसंदीदा वेन्यू चुनें',
-          options: [
-            { id: 'v1', label: 'Heritage Resort & Lawn, Chirawa-Pilani Rd', votes: 33, voted: true },
-            { id: 'v2', label: 'Hotel Royal Palace Banquet, Jhunjhunu', votes: 25, voted: false }
-          ]
-        }
-      ],
-      notices: [
-        {
-          id: 101,
-          tag: 'OFFICIAL',
-          title: 'Welcome Batch 2018–21! Lock RSVP & ₹1,500 Contribution',
-          titleHi: 'बैच 2018–21 का स्वागत! RSVP और ₹1,500 योगदान जमा करें',
-          body: 'All Math & Bio batchmates of Shri Balaji College, Pacheri Bari are invited! 100% Pure Veg Gala Lunch, DJ, Candid Photography & Souvenirs included.',
-          bodyHi: 'श्री बालाजी कॉलेज, पचेरी बड़ी के सभी मैथ और बायो साथी आमंत्रित हैं! 100% शुद्ध शाकाहारी लंच, डीजे और फोटोग्राफी शामिल है।',
-          author: 'Organizing Committee & Ajay Yadav',
-          time: 'Today, 10:30 AM',
-          comments: [
-            { id: 1, author: 'Ananya Verma', batch: 'Bio', text: 'So excited to meet everyone after 6 years! 🎉', time: '1h ago' },
-            { id: 2, author: 'Rohan Jangid', batch: 'Math', text: 'Pure Veg menu is best! Coming with my brother.', time: '35m ago' }
-          ]
-        },
-        {
-          id: 102,
-          tag: 'VENUE & POLL',
-          title: 'Cast Your Vote on Date & Venue Before Sunday',
-          titleHi: 'रविवार से पहले तारीख और वेन्यू पर अपना वोट जरूर दें',
-          body: 'Once 80% students vote, organizers will lock the resort booking and switch status from Tentative to Confirmed.',
-          bodyHi: '80% छात्रों के वोट आते ही वेन्यू बुक कर दिया जाएगा और स्टेटस Confirmed हो जाएगा।',
-          author: 'Priya & Sneha (Organizers)',
-          time: 'Yesterday',
-          comments: [
-            { id: 3, author: 'Dr. Siddharth', batch: 'Bio', text: '17 Feb works great for me!', time: 'Yesterday' }
-          ]
-        }
-      ],
-      students: [
-        {
-          id: 1,
-          name: 'Ajay Yadav',
-          badge: 'App Creator',
-          batch: 'Math',
-          rollNo: '18M-001',
-          city: 'Delhi NCR / Pacheri Bari',
-          profession: 'Full-Stack Developer & App Creator',
-          rsvp: 'going',
-          guests: 1,
-          feeTotal: 1500,
-          feePaid: 1500,
-          txnRef: 'UPI-91827364',
-          phoneMasked: '+91 98••••••10',
-          bio: 'Built this Reunion App for Shri Balaji College, Pacheri Bari (2018–21)!',
-          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&h=240&fit=crop&crop=face'
-        },
-        {
-          id: 2,
-          name: 'Ananya Verma',
-          badge: 'Organizer',
-          batch: 'Bio',
-          rollNo: '18B-007',
-          city: 'Jaipur',
-          profession: 'Clinical Research Associate',
-          rsvp: 'going',
-          guests: 0,
-          feeTotal: 1500,
-          feePaid: 1500,
-          txnRef: 'UPI-84736251',
-          phoneMasked: '+91 97••••••22',
-          bio: 'Coordinating Bio Batch & Venue Hospitality.',
-          photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=240&h=240&fit=crop&crop=face'
-        },
-        {
-          id: 3,
-          name: 'Priya Shekhawat',
-          badge: 'Finance Lead',
-          batch: 'Math',
-          rollNo: '18M-019',
-          city: 'Gurugram',
-          profession: 'Financial Analyst',
-          rsvp: 'going',
-          guests: 0,
-          feeTotal: 1500,
-          feePaid: 1500,
-          txnRef: 'UPI-73645190',
-          phoneMasked: '+91 99••••••45',
-          bio: 'Managing Reunion Fund & Transparent Expense Ledger.',
-          photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&h=240&fit=crop&crop=face'
-        },
-        {
-          id: 4,
-          name: 'Rohan Jangid',
-          badge: '',
-          batch: 'Math',
-          rollNo: '18M-024',
-          city: 'Jhunjhunu',
-          profession: 'SSC CGL Officer',
-          rsvp: 'going',
-          guests: 1,
-          feeTotal: 1500,
-          feePaid: 1000,
-          txnRef: 'UPI-62514098 (Part-1)',
-          phoneMasked: '+91 96••••••81',
-          bio: 'College cricket captain! Balance ₹500 will pay tomorrow.',
-          photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=240&fit=crop&crop=face'
-        },
-        {
-          id: 5,
-          name: 'Sneha Sharma',
-          badge: 'Organizer',
-          batch: 'Bio',
-          rollNo: '18B-012',
-          city: 'Pilani',
-          profession: 'M.Sc. Botany Lecturer',
-          rsvp: 'going',
-          guests: 0,
-          feeTotal: 1500,
-          feePaid: 1500,
-          txnRef: 'UPI-51403928',
-          phoneMasked: '+91 94••••••19',
-          bio: 'Handling Pure Veg Catering & Stage Decoration.',
-          photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=240&h=240&fit=crop&crop=face'
-        },
-        {
-          id: 6,
-          name: 'Dr. Siddharth Rao',
-          badge: '',
-          batch: 'Bio',
-          rollNo: '18B-029',
-          city: 'Bikaner',
-          profession: 'Resident Doctor (MBBS)',
-          rsvp: 'maybe',
-          guests: 1,
-          feeTotal: 1500,
-          feePaid: 500,
-          txnRef: 'UPI-40392817 (Advance)',
-          phoneMasked: '+91 95••••••63',
-          bio: 'Applying for hospital leave for 17 Feb!',
-          photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=240&h=240&fit=crop&crop=face'
-        },
-        {
-          id: 7,
-          name: 'Vikram Singh',
-          badge: '',
-          batch: 'Math',
-          rollNo: '18M-038',
-          city: 'Noida',
-          profession: 'Software Engineer',
-          rsvp: 'going',
-          guests: 0,
-          feeTotal: 1500,
-          feePaid: 0,
-          txnRef: 'Pending',
-          phoneMasked: '+91 91••••••07',
-          bio: 'Booking train tickets from Delhi to Pacheri Bari!',
-          photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=240&h=240&fit=crop&crop=face'
-        },
-        {
-          id: 8,
-          name: 'Neha Kumari',
-          badge: '',
-          batch: 'Bio',
-          rollNo: '18B-033',
-          city: 'Sikar',
-          profession: 'Senior Lab Technologist',
-          rsvp: 'maybe',
-          guests: 0,
-          feeTotal: 1500,
-          feePaid: 0,
-          txnRef: 'Pending',
-          phoneMasked: '+91 93••••••54',
-          bio: 'Excited to reunite with Shri Balaji College friends!',
-          photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=240&h=240&fit=crop&crop=face'
-        }
-      ],
-      chatMessages: [
-        {
-          id: 1,
-          sender: 'Ananya Verma',
-          batch: 'Bio',
-          photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face',
-          text: 'Hello everyone! Welcome to our official Shri Balaji College 2018–21 Batch Chat 🎉',
-          time: '10:15 AM',
-          isMe: false
-        },
-        {
-          id: 2,
-          sender: 'Rohan Jangid',
-          batch: 'Math',
-          photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face',
-          text: 'Bahut badhiya app banaya hai Ajay bhai! Bina number share kiye sab ek jagah baat kar sakte hain 🙌',
-          time: '10:18 AM',
-          isMe: false
-        },
-        {
-          id: 3,
-          sender: 'Ajay Yadav',
-          batch: 'Math',
-          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face',
-          text: 'Thank you everyone! Sabhi apni photo update kar dein aur 17 Feb ke poll par vote zaroor karein.',
-          time: '10:21 AM',
-          isMe: true
-        },
-        {
-          id: 4,
-          sender: 'Sneha Sharma',
-          batch: 'Bio',
-          photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&h=120&fit=crop&crop=face',
-          text: 'Catering 100% Pure Veg final ho gayi hai—Dal Baati Churma, Paneer & Rajasthani sweets bhi rahenge 🥗✨',
-          time: '10:24 AM',
-          isMe: false
-        }
-      ],
-      expenses: [
-        { title: 'Resort Lawn & 100% Pure Veg Catering Advance', amount: 28000, status: 'Paid' },
-        { title: 'DJ, Sound System & Stage Lighting', amount: 9000, status: 'Booked' },
-        { title: 'Candid Photographer & Drone Reel', amount: 8500, status: 'Booked' },
-        { title: 'Custom College Souvenir Mugs & Badges', amount: 5500, status: 'Planned' }
-      ]
-    };
+// ============ STATE ============
+const STORAGE_KEY = 'sbc_pacheri_bari_reunion_2018_21_v2';
+const VOTE_KEY = 'sbc_my_votes_v1';
+const ME_KEY = 'sbc_my_student_id_v1';
+const DIRTY_KEY = 'sbc_students_dirty_v1';
+// Admin PIN ka SHA-256 hash (PIN code me plain text nahi hai)
+const ADMIN_HASH = 'a1c27568cccb132b5adaa64c4837028c9aeed727cfd776e104302fd7a586eeb0';
 
-    function loadAppState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(initialData));
-    }
+const initialData = {
+  eventStatus: 'TENTATIVE',
+  eventDate: '',
+  perHeadFee: 1500,
+  targetFund: 75000,
+  baseHistoricalFund: 42000,
+  upiId: '',
+  upiName: 'SBC Batch 2018-21 Reunion',
+  upiQr: '',
+  currentUser: { id: 0, name: 'Guest', batch: 'Math', rsvp: 'maybe', guests: 0 },
+  polls: [
+    { id: 'poll_date', question: 'Reunion date — aapko kaunsi suit karti hai?', questionHi: 'रियूनियन की तारीख — आपको कौन सी सही लगती है?',
+      options: [{ id: 'd1', label: '17 Feb 2027 (Wednesday)', votes: 0, voted: false }, { id: 'd2', label: '20 Feb 2027 (Saturday)', votes: 0, voted: false }] },
+    { id: 'poll_venue', question: 'Preferred venue near Pacheri Bari / Pilani / Jhunjhunu', questionHi: 'पसंदीदा वेन्यू',
+      options: [{ id: 'v1', label: 'Heritage Resort & Lawn, Chirawa-Pilani Rd', votes: 0, voted: false }, { id: 'v2', label: 'Hotel Royal Palace Banquet, Jhunjhunu', votes: 0, voted: false }] }
+  ],
+  notices: [
+    { id: 101, tag: 'OFFICIAL', title: 'Welcome Batch 2018–21', titleHi: 'बैच 2018–21 का स्वागत है',
+      body: 'Shri Balaji College, Pacheri Bari ke saare Math aur Bio batchmates invited hain. Date abhi fix nahi hai — poll mein vote karein aur RSVP dein. 100% pure veg menu.',
+      bodyHi: 'श्री बालाजी कॉलेज, पचेरी बड़ी के सभी साथी आमंत्रित हैं। तारीख अभी तय नहीं है — पोल में वोट करें।',
+      author: 'Organizing Committee', time: 'Pinned', comments: [] }
+  ],
+  students: [
+    { id: 1, name: 'Ajay Yadav', badge: 'App Creator', batch: 'Math', rollNo: '18M-001', city: 'Pacheri Bari', profession: 'Full-Stack Developer',
+      rsvp: 'going', guests: 1, feeTotal: 1500, feePaid: 1500, txnRef: 'UPI-91827364', phoneMasked: '',
+      bio: 'Built this Reunion App for Shri Balaji College, Pacheri Bari (2018–21)!',
+      photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&h=240&fit=crop&crop=face' }
+  ],
+  posts: [],
+  expenses: [
+    { title: 'Resort Lawn & Pure Veg Catering Advance', amount: 28000, status: 'Paid' },
+    { title: 'DJ, Sound System & Stage Lighting', amount: 9000, status: 'Booked' },
+    { title: 'Candid Photographer & Drone Reel', amount: 8500, status: 'Booked' },
+    { title: 'College Souvenir Mugs & Badges', amount: 5500, status: 'Planned' }
+  ],
+  agenda: [
+    { time: '11:00 AM', text: 'Check-in, tilak welcome & tea' },
+    { time: '01:00 PM', text: '100% pure veg Rajasthani feast' },
+    { time: '03:30 PM', text: 'Memories stage, awards & group photo' },
+    { time: '06:00 PM', text: 'Music, DJ & souvenir distribution' }
+  ]
+};
 
-    const saved = loadAppState();
+function loadSaved() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (e) {} return {}; }
+const state = Object.assign(J(initialData), loadSaved(), {
+  activeTab: 'home', lang: 'en', darkMode: false, isAdmin: false,
+  studentStream: 'all', studentSearch: '', fundFilter: 'all', noticeView: 'official',
+  openComments: {}, emails: {}
+});
+if (!state.currentUser || !state.currentUser.id) state.currentUser = J(initialData.currentUser);
 
-    const state = {
-      showcaseMode: 'app', // 'app' | 'spec'
-      activeTab: 'home',   // 'home' | 'students' | 'chat' | 'funds' | 'track'
-      specSection: 'tokens',
-      lang: 'en',
-      darkMode: false,
-      isAdmin: false,
-      studentStreamFilter: 'all', // ONLY used in Students tab: 'all' | 'Math' | 'Bio'
-      studentSearch: '',
-      fundFilter: 'all',
-      openNoticeComments: { 101: true },
-      ...saved
-    };
+const SAVE_KEYS = ['eventStatus', 'eventDate', 'perHeadFee', 'targetFund', 'baseHistoricalFund', 'upiId', 'upiName', 'upiQr', 'currentUser', 'polls', 'notices', 'students', 'posts', 'expenses', 'agenda'];
+function localSave() {
+  try {
+    const o = {}; SAVE_KEYS.forEach(k => o[k] = state[k]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(o));
+    const mv = {}; state.polls.forEach(p => p.options.forEach(x => { if (x.voted) mv[p.id] = x.id; }));
+    localStorage.setItem(VOTE_KEY, JSON.stringify(mv));
+  } catch (e) {}
+}
+function persistState() { localSave(); pushCloud(); }
 
-    const DEFAULT_AGENDA = [
-      { time: '11:00 AM', text: 'QR Check-In, Tilak Welcome & Tea' },
-      { time: '01:00 PM', text: '100% Pure Veg Rajasthani & Continental Feast' },
-      { time: '03:30 PM', text: 'College Memories Stage, Awards & Group Photo' },
-      { time: '06:00 PM', text: 'Musical Evening, DJ & Souvenir Distribution' }
-    ];
-    if (!state.eventDate) state.eventDate = '2027-02-17T11:00';
-    if (!state.agenda) state.agenda = DEFAULT_AGENDA;
-    function fmtDate() {
-      const d = new Date(state.eventDate);
-      return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-    }
+const dict = {
+  en: { home: 'Home', students: 'Students', notices: 'Notices', funds: 'Funds', event: 'Event', tbd: 'Date to be announced' },
+  hi: { home: 'होम', students: 'छात्र', notices: 'सूचना', funds: 'फंड', event: 'इवेंट', tbd: 'तारीख जल्द घोषित होगी' }
+};
+const t = k => (dict[state.lang] || dict.en)[k] || k;
 
-    function persistState() {
-      localSave();
-      pushCloud();
-    }
+function fmtDate() {
+  if (!state.eventDate) return t('tbd');
+  const d = new Date(state.eventDate);
+  return isNaN(d) ? t('tbd') : d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+}
+function meStudent() { return state.students.find(s => s.id === state.currentUser.id); }
+function relTime(ts) {
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago';
+  if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+  return new Date(ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
 
-    function localSave() {
-      try {
-        const toStore = {
-          eventStatus: state.eventStatus,
-          perHeadFee: state.perHeadFee,
-          targetFund: state.targetFund,
-          baseHistoricalFund: state.baseHistoricalFund,
-          currentUser: state.currentUser,
-          polls: state.polls,
-          notices: state.notices,
-          students: state.students,
-          chatMessages: state.chatMessages,
-          expenses: state.expenses,
-          eventDate: state.eventDate,
-          agenda: state.agenda
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
-        const mv = {};
-        state.polls.forEach(p => p.options.forEach(o => { if (o.voted) mv[p.id] = o.id; }));
-        localStorage.setItem(VOTE_KEY, JSON.stringify(mv));
-      } catch (e) {}
-    }
+// ============ SHELL ============
+function toast(msg) {
+  const b = $('toast'); $('toastText').textContent = msg; b.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => b.classList.remove('show'), 2300);
+}
+function closeModal() { $('sheetBackdrop').classList.add('hidden'); }
+function openSheet(html) { $('sheetCard').innerHTML = html; $('sheetBackdrop').classList.remove('hidden'); }
+const sheetHead = title => `<div class="row" style="margin-bottom:6px"><h3 class="h2">${title}</h3><button class="ib" onclick="closeModal()" aria-label="Close">✕</button></div>`;
 
-    function resetAllData() {
-      if (!state.isAdmin) { showToast('Sirf Admin reset kar sakta hai'); return; }
-      if (!window.confirm('Saara local data reset karna hai?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(DIRTY_KEY);
-      Object.assign(state, JSON.parse(JSON.stringify(initialData)));
-      renderCurrentTab();
-      showToast('Demo data restored to default!');
-    }
+function paintShell() {
+  $('app').classList.toggle('dark', state.darkMode);
+  document.body.style.background = state.darkMode ? '#000' : '';
+  $('themeBtn').innerHTML = ic(state.darkMode ? 'sun' : 'moon', 17);
+  const a = $('adminBtn'); a.innerHTML = ic('shield', 17); a.classList.toggle('on', state.isAdmin);
+  $('adminBar').classList.toggle('hidden', !state.isAdmin);
+  $('langBtn').textContent = state.lang === 'en' ? 'हिं' : 'EN';
+  const conf = state.eventStatus === 'CONFIRMED';
+  $('statusPill').innerHTML = `<span class="pill ${conf ? 'ok' : 'warn'}">${conf ? 'Confirmed' : 'Tentative'}</span>`;
+  const tabs = { home: 'home', students: 'users', notices: 'notice', funds: 'rupee', event: 'grid' };
+  document.querySelectorAll('#nav button').forEach(b => {
+    const k = b.dataset.tab; b.innerHTML = ic(tabs[k], 21) + `<span>${t(k)}</span>`; b.classList.toggle('on', k === state.activeTab);
+  });
+}
+function switchTab(tab) { state.activeTab = tab; paintShell(); render(); $('screen').scrollTop = 0; }
+function toggleLanguage() { state.lang = state.lang === 'en' ? 'hi' : 'en'; paintShell(); render(); }
+function toggleDarkMode() { state.darkMode = !state.darkMode; try { localStorage.setItem('sbc_dark_v1', state.darkMode ? '1' : '0'); } catch (e) {} paintShell(); render(); }
 
-    // Bilingual Text Dictionary (EN / Hindi)
-    const dict = {
-      en: {
-        tabHome: 'Home',
-        tabStudents: 'Students',
-        tabChat: 'Chat',
-        tabFunds: 'Funds',
-        tabTrack: 'Track+',
-        adminStrip: 'Organizer Mode Active (No-Code Controls)',
-        countdownLabel: 'Countdown to 17 Feb 2027',
-        days: 'Days',
-        hours: 'Hours',
-        mins: 'Mins',
-        rsvpHeading: 'Your Reunion RSVP',
-        yesBtn: 'Aa raha hun',
-        maybeBtn: 'Shayad',
-        noBtn: 'Nahi aa sakta',
-        extraGuests: 'Extra Family/Guests:',
-        pureVegTag: '100% Pure Veg Menu',
-        pollsHeading: 'Live Date & Venue Polls',
-        noticesHeading: 'Official Notice Board',
-        shareWa: 'Share on WhatsApp',
-        studentsHeading: 'Batch 2018–21 Directory',
-        chatHeading: 'Batch 2018–21 Safe Chat',
-        chatPrivacyNote: 'Privacy Protected: Phone numbers are never shown in chat',
-        fundsHeading: 'Reunion Fund & Target',
-        collected: 'Total Collected',
-        needed: 'Still Needed',
-        payUpiBtn: 'Pay Contribution via UPI',
-        trackHeading: 'Live Event & Catering Tracker'
-      },
-      hi: {
-        tabHome: 'होम',
-        tabStudents: 'छात्र सूची',
-        tabChat: 'ग्रुप चैट',
-        tabFunds: 'फंड्स',
-        tabTrack: 'ट्रैकिंग+',
-        adminStrip: 'ऑर्गनाइज़र मोड चालू (लाइव अपडेट)',
-        countdownLabel: '17 फरवरी 2027 में बाकी समय',
-        days: 'दिन',
-        hours: 'घंटे',
-        mins: 'मिनट',
-        rsvpHeading: 'आपका रियूनियन RSVP',
-        yesBtn: 'आ रहा हूँ',
-        maybeBtn: 'शायद',
-        noBtn: 'नहीं आ सकता',
-        extraGuests: 'साथ में मेहमान:',
-        pureVegTag: '100% शुद्ध शाकाहारी भोजन',
-        pollsHeading: 'तारीख और वेन्यू लाइव पोल',
-        noticesHeading: 'आधिकारिक नोटिस बोर्ड',
-        shareWa: 'WhatsApp पर शेयर करें',
-        studentsHeading: 'बैच 2018–21 छात्र डायरेक्टरी',
-        chatHeading: 'बैच 2018–21 सुरक्षित चैट',
-        chatPrivacyNote: 'प्राइवेसी सुरक्षित: चैट में किसी का मोबाइल नंबर नहीं दिखता',
-        fundsHeading: 'रियूनियन फंड और लक्ष्य',
-        collected: 'कुल जमा राशि',
-        needed: 'बाकी ज़रूरत',
-        payUpiBtn: 'UPI से योगदान जमा करें',
-        trackHeading: 'लाइव इवेंट और कैटरिंग ट्रैकर'
-      }
-    };
+// ============ ADMIN LOGIN ============
+async function sha(s) {
+  if (!window.crypto || !crypto.subtle) return '';
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('sbc-reunion:' + s));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function toggleRole() { if (!state.isAdmin) openAdminLogin(); else setAdmin(false); }
+function setAdmin(on, silent) {
+  state.isAdmin = on;
+  try { on ? sessionStorage.setItem('sbc_admin_ok', '1') : sessionStorage.removeItem('sbc_admin_ok'); } catch (e) {}
+  if (on) startEmails();
+  paintShell(); render();
+  if (!silent) toast(on ? 'Admin mode ON' : 'Admin logout ho gaya');
+}
+function openAdminLogin() {
+  openSheet(sheetHead('Admin login') + `
+    <input id="pin" class="inp" type="password" inputmode="numeric" autocomplete="off" placeholder="Admin PIN" onkeydown="if(event.key==='Enter')submitAdminLogin()" />
+    <p id="pinErr" class="hidden xs" style="color:var(--acc);font-weight:600;margin:8px 0 0">Galat PIN, dobara try karein.</p>
+    <button class="btn full" style="margin-top:14px" onclick="submitAdminLogin()">Login</button>`);
+  setTimeout(() => { const e = $('pin'); if (e) e.focus(); }, 80);
+}
+async function submitAdminLogin() {
+  const e = $('pin'); if (!e) return;
+  if ((await sha(e.value.trim())) === ADMIN_HASH) { closeModal(); setAdmin(true); }
+  else { $('pinErr').classList.remove('hidden'); e.value = ''; e.focus(); }
+}
 
-    function t(k) {
-      return dict[state.lang][k] || k;
-    }
+// ============ IDENTITY (name + email) ============
+const emailKey = id => 'sbc_email_' + id;
+function myEmail() { try { return localStorage.getItem(emailKey(state.currentUser.id)) || ''; } catch (e) { return ''; } }
+function chooseIdentity(force) {
+  let saved = 0; try { saved = Number(localStorage.getItem(ME_KEY)); } catch (e) {}
+  const mine = state.students.find(x => x.id === saved);
+  if (mine && !force) { state.currentUser = { id: mine.id, name: mine.name, batch: mine.batch, rsvp: mine.rsvp, guests: mine.guests }; return; }
+  if (!state.students.length || (window._skipPick && !force)) return;
+  if (!force && window._pickShown) return;
+  window._pickShown = true;
+  renderPicker();
+}
+function renderPicker() {
+  const q = (window._pickQ || '').toLowerCase();
+  const items = state.students.filter(s => s.name.toLowerCase().includes(q)).map(s =>
+    `<button class="btn ghost full" style="justify-content:space-between;margin-top:6px" onclick="setMe(${s.id})"><span>${h(s.name)}</span><span class="mute xs">${h(s.batch)}</span></button>`).join('');
+  openSheet(`<h3 class="h2">Aap kaun ho?</h3>
+    <p class="sm mute" style="margin:4px 0 12px">Apna naam chunein — RSVP aur posts ke liye. Naam na mile to organizer se add karwayein.</p>
+    <input id="pickQ" class="inp" placeholder="Naam search karein" value="${h(window._pickQ || '')}" oninput="window._pickQ=this.value;renderPicker();var e=$('pickQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)" />
+    <div style="max-height:44vh;overflow-y:auto;margin-top:6px">${items || '<p class="sm mute" style="margin-top:12px">Koi naam nahi mila</p>'}</div>
+    <button class="btn ghost full" style="margin-top:12px" onclick="window._skipPick=true;closeModal()">Sirf dekhna hai</button>`);
+}
+function setMe(id) {
+  const st = state.students.find(x => x.id === id); if (!st) return;
+  try { localStorage.setItem(ME_KEY, String(id)); } catch (e) {}
+  state.currentUser = { id: st.id, name: st.name, batch: st.batch, rsvp: st.rsvp, guests: st.guests };
+  localSave();
+  if (!myEmail()) askEmail(id); else { closeModal(); render(); toast('Welcome, ' + st.name); }
+}
+function askEmail(id) {
+  const st = state.students.find(x => x.id === id) || {};
+  openSheet(`<h3 class="h2">Email verify karein</h3>
+    <p class="sm mute" style="margin:4px 0 12px">${h(st.name || '')} ki pehchaan ke liye email zaroori hai. Ye sirf organizers ko dikhega.</p>
+    <input id="emailIn" class="inp" type="email" inputmode="email" autocomplete="email" placeholder="aap@example.com" onkeydown="if(event.key==='Enter')saveEmail(${id})" />
+    <button class="btn full" style="margin-top:14px" onclick="saveEmail(${id})">Save &amp; continue</button>`);
+}
+function saveEmail(id) {
+  const e = clean(gv('emailIn'), 120).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { toast('Sahi email daalein'); return; }
+  try { localStorage.setItem(emailKey(id), e); } catch (x) {}
+  const st = state.students.find(s => s.id === id);
+  if (window.cloud) cloud.setEmail(id, e, st ? st.name : '').catch(() => toast('Email cloud par save nahi hui'));
+  closeModal(); render(); toast('Email save ho gayi');
+}
+function switchIdentity() {
+  try { localStorage.removeItem(ME_KEY); } catch (e) {}
+  state.currentUser = J(initialData.currentUser); window._skipPick = false; window._pickQ = '';
+  chooseIdentity(true);
+}
+function needIdentity() {
+  if (!meStudent()) { chooseIdentity(true); return true; }
+  if (!myEmail()) { askEmail(state.currentUser.id); return true; }
+  return false;
+}
+const gv = id => { const e = $(id); return e ? e.value : ''; };
 
-    // ========================================================
-    // 2. CORE ACTIONS & INTERACTIONS
-    // ========================================================
-    function switchTab(tab) {
-      state.activeTab = tab;
-      if (tab === 'chat') {
-        document.getElementById('chatUnreadDot').classList.add('hidden');
-      }
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.className = active
-          ? 'nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-indigo-600 dark:text-amber-400 bg-indigo-50 dark:bg-slate-800 font-bold transition relative'
-          : 'nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 font-medium transition relative';
-      });
-      renderCurrentTab();
-    }
+// ============ RSVP / POLLS ============
+function updateRsvp(status) {
+  const me = meStudent(); if (!me) { chooseIdentity(true); return; }
+  me.rsvp = status; state.currentUser.rsvp = status; window._studentsTouched = true;
+  persistState(); render(); toast('RSVP save ho gaya');
+}
+function adjustGuests(d) {
+  const me = meStudent(); if (!me) { chooseIdentity(true); return; }
+  me.guests = Math.max(0, Math.min(5, (me.guests || 0) + d)); state.currentUser.guests = me.guests; window._studentsTouched = true;
+  persistState(); render();
+}
+function votePoll(pid, oid) {
+  const p = state.polls.find(x => x.id === pid); if (!p) return;
+  p.options.forEach(o => {
+    if (o.id === oid && !o.voted) { o.votes++; o.voted = true; }
+    else if (o.id !== oid && o.voted) { o.votes = Math.max(0, o.votes - 1); o.voted = false; }
+  });
+  persistState(); render(); toast('Vote count ho gaya');
+}
 
-    const ADMIN_PASSWORD = '9407176';
+// ============ NOTICES & VOICES ============
+function addComment(nid) {
+  if (needIdentity()) return;
+  const el = $('ci_' + nid); const txt = clean(el && el.value, 300); if (!txt) return;
+  const n = state.notices.find(x => x.id === nid); if (!n) return;
+  n.comments.push({ id: Date.now(), author: state.currentUser.name, batch: state.currentUser.batch, text: txt, time: 'Just now' });
+  state.openComments[nid] = true; persistState(); render();
+}
+function deleteComment(nid, cid) {
+  const n = state.notices.find(x => x.id === nid); if (!n || !state.isAdmin) return;
+  n.comments = n.comments.filter(c => c.id !== cid); persistState(); render();
+}
+function openNoticeForm(id) {
+  if (!state.isAdmin) return;
+  const n = id ? state.notices.find(x => x.id === id) : { tag: 'NOTICE', title: '', body: '', author: 'Organizing Committee' };
+  if (!n) return;
+  openSheet(sheetHead(id ? 'Edit notice' : 'New notice') +
+    fld('nfTag', 'Tag', n.tag) + fld('nfTitle', 'Title', n.title) +
+    `<label class="fl">Details</label><textarea id="nfBody" rows="5" class="inp">${h(n.body)}</textarea>` +
+    fld('nfAuthor', 'By', n.author) +
+    `<button class="btn full" style="margin-top:14px" onclick="saveNotice(${id || 0})">${id ? 'Save' : 'Publish'}</button>` +
+    (id ? `<button class="btn danger full" style="margin-top:8px" onclick="deleteNotice(${id})">Delete notice</button>` : ''));
+}
+function saveNotice(id) {
+  const title = clean(gv('nfTitle'), 120), body = clean(gv('nfBody'), 1500);
+  if (!title || !body) { toast('Title aur details zaroori hain'); return; }
+  const tag = clean(gv('nfTag'), 20).toUpperCase() || 'NOTICE', author = clean(gv('nfAuthor'), 60) || 'Organizing Committee';
+  if (id) { const n = state.notices.find(x => x.id === id); if (!n) return; Object.assign(n, { tag, title, titleHi: title, body, bodyHi: body, author }); }
+  else state.notices.unshift({ id: Date.now(), tag, title, titleHi: title, body, bodyHi: body, author, time: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }), comments: [] });
+  persistState(); closeModal(); state.noticeView = 'official'; render(); toast('Notice publish ho gaya');
+}
+function deleteNotice(id) {
+  if (!state.isAdmin || !confirm('Ye notice delete karna hai?')) return;
+  state.notices = state.notices.filter(x => x.id !== id); persistState(); closeModal(); render();
+}
+function sendPost() {
+  if (needIdentity()) return;
+  const el = $('postIn'); const text = clean(el && el.value, 500); if (!text) { toast('Kuch likhein'); return; }
+  const me = state.currentUser;
+  if (window.cloud) {
+    cloud.addChat({ sender: me.name, senderId: me.id, batch: me.batch, text }).then(() => { toast('Post ho gaya'); }).catch(() => toast('Post nahi hua'));
+    el.value = ''; return;
+  }
+  state.posts.unshift({ id: String(Date.now()), sender: me.name, senderId: me.id, batch: me.batch, text, ts: Date.now() });
+  el.value = ''; persistState(); render(); toast('Post ho gaya');
+}
+function deletePost(id) {
+  const p = state.posts.find(x => String(x.id) === String(id)); if (!p) return;
+  if (!state.isAdmin && p.senderId !== state.currentUser.id) return;
+  if (!confirm('Ye post delete karna hai?')) return;
+  if (window.cloud) { cloud.delChat(id).catch(() => toast('Delete nahi hua')); return; }
+  state.posts = state.posts.filter(x => String(x.id) !== String(id)); persistState(); render();
+}
 
-    function clean(v) { return String(v == null ? '' : v).replace(/[<>]/g, '').trim(); }
+// ============ POLLS (admin) ============
+function openPollForm(pid) {
+  if (!state.isAdmin) return;
+  const p = pid ? state.polls.find(x => x.id === pid) : { question: '', options: [{ label: '', votes: 0 }, { label: '', votes: 0 }] };
+  if (!p) return;
+  const opts = p.options.map((o, i) => fld('pfL' + i, 'Option ' + (i + 1), o.label) + (pid ? fld('pfV' + i, 'Votes', o.votes, 'number') : '')).join('');
+  openSheet(sheetHead(pid ? 'Edit poll' : 'New poll') + fld('pfQ', 'Question', p.question) + opts + (pid ? fld('pfNew', 'Naya option (optional)', '') : '') +
+    `<button class="btn full" style="margin-top:14px" onclick="savePoll('${pid || ''}')">Save</button>` +
+    (pid ? `<button class="btn danger full" style="margin-top:8px" onclick="deletePoll('${pid}')">Delete poll</button>` : ''));
+}
+function savePoll(pid) {
+  const q = clean(gv('pfQ'), 200); if (!q) { toast('Question likhein'); return; }
+  if (pid) {
+    const p = state.polls.find(x => x.id === pid); if (!p) return;
+    p.question = p.questionHi = q;
+    p.options.forEach((o, i) => { o.label = clean(gv('pfL' + i), 120) || o.label; o.votes = Math.max(0, Number(gv('pfV' + i)) || 0); });
+    const x = clean(gv('pfNew'), 120); if (x) p.options.push({ id: 'o_' + Date.now(), label: x, votes: 0, voted: false });
+  } else {
+    const a = clean(gv('pfL0'), 120), b = clean(gv('pfL1'), 120);
+    if (!a || !b) { toast('2 options zaroori hain'); return; }
+    const k = Date.now();
+    state.polls.unshift({ id: 'poll_' + k, question: q, questionHi: q, options: [{ id: 'a' + k, label: a, votes: 0, voted: false }, { id: 'b' + k, label: b, votes: 0, voted: false }] });
+  }
+  persistState(); closeModal(); render(); toast('Poll save ho gaya');
+}
+function deletePoll(pid) {
+  if (!confirm('Ye poll delete karna hai?')) return;
+  state.polls = state.polls.filter(x => x.id !== pid); persistState(); closeModal(); render();
+}
 
-    function esc(v) {
-      return String(v == null ? '' : v).replace(/[<>"`\\]/g, '').trim();
-    }
+// ============ FORM HELPERS ============
+function fld(id, label, val, type) { return `<label class="fl">${label}</label><input id="${id}" class="inp" type="${type || 'text'}" value="${h(val)}" />`; }
+function sel(id, label, val, opts) { return `<label class="fl">${label}</label><select id="${id}" class="inp">${opts.map(o => `<option value="${o[0]}" ${o[0] === val ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>`; }
 
-    function toggleRole() {
-      if (!state.isAdmin) { openAdminLogin(); return; }
-      setAdmin(false);
-    }
+// ============ STUDENTS ============
+function normalizeStudent(s, i) {
+  const name = clean(s.name) || ('Student ' + (i + 1));
+  return {
+    id: Number(s.id) || (i + 1), name, badge: clean(s.badge), batch: s.batch === 'Bio' ? 'Bio' : 'Math',
+    rollNo: clean(s.rollNo) || '-', city: clean(s.city) || '-', profession: clean(s.profession) || 'Alumni',
+    rsvp: ['going', 'maybe', 'no'].includes(s.rsvp) ? s.rsvp : 'maybe', guests: Number(s.guests) || 0,
+    feeTotal: Number(s.feeTotal) || state.perHeadFee || 1500, feePaid: Number(s.feePaid) || 0, txnRef: s.txnRef || 'Pending',
+    phone: s.phone ? clean(s.phone) : '', phoneMasked: clean(s.phoneMasked),
+    bio: clean(s.bio) || 'Shri Balaji College, Pacheri Bari — Batch 2018–21',
+    photo: s.photo || ('https://placehold.co/240x240/0a0a0a/FFFFFF?text=' + encodeURIComponent(name.slice(0, 2)))
+  };
+}
+const maskPhone = p => { const d = String(p || '').replace(/\D/g, ''); if (d.length < 10) return ''; const l = d.slice(-10); return '+91 ' + l.slice(0, 2) + '••••••' + l.slice(-2); };
+const avatarFallback = n => `this.onerror=null;this.src='https://placehold.co/100x100/0a0a0a/FFFFFF?text=${encodeURIComponent(String(n).slice(0, 2))}'`;
 
-    function setAdmin(on, silent) {
-      state.isAdmin = on;
-      try { if (on) sessionStorage.setItem('sbc_admin_ok', '1'); else sessionStorage.removeItem('sbc_admin_ok'); } catch (e) {}
-      const shield = document.getElementById('adminShieldBtn');
-      if (shield) shield.className = 'p-2 rounded-xl border transition ' + (on ? 'bg-amber-400 text-indigo-950 border-amber-300' : 'bg-white/10 hover:bg-white/20 text-white border-white/15');
-      document.getElementById('organizerStrip').classList.toggle('hidden', !on);
-      document.getElementById('adminIndicatorDot').classList.toggle('hidden', !on);
-      if (!silent) showToast(on ? 'Admin mode ON — ab aap sab edit kar sakte ho' : 'Admin logout ho gaya');
-      renderCurrentTab();
-    }
-
-    function openAdminLogin() {
-      document.getElementById('sheetCard').innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-display font-extrabold text-sm text-slate-900 dark:text-white">🛡 Admin Login</h3>
-          <button onclick="closeModal()" class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
-        </div>
-        <input id="adminPassInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Admin password daalein" onkeydown="if(event.key==='Enter') submitAdminLogin()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm dark:text-white" />
-        <p id="adminLoginErr" class="hidden text-[11px] font-bold text-rose-600 mt-1.5">Galat password, dobara try karein.</p>
-        <button onclick="submitAdminLogin()" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Login</button>`;
-      document.getElementById('sheetBackdrop').classList.remove('hidden');
-      setTimeout(function () { const e = document.getElementById('adminPassInput'); if (e) e.focus(); }, 80);
-    }
-
-    function submitAdminLogin() {
-      const e = document.getElementById('adminPassInput');
-      if (e && e.value.trim() === ADMIN_PASSWORD) { closeModal(); setAdmin(true); }
-      else { const er = document.getElementById('adminLoginErr'); if (er) er.classList.remove('hidden'); if (e) { e.value = ''; e.focus(); } }
-    }
-
-    function toggleLanguage() {
-      state.lang = state.lang === 'en' ? 'hi' : 'en';
-      document.getElementById('phoneLangBadge').textContent = state.lang === 'en' ? 'हिं' : 'EN';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        el.textContent = t(el.dataset.i18n);
-      });
-      renderCurrentTab();
-      showToast(state.lang === 'hi' ? 'भाषा: हिंदी / Hinglish' : 'Language: English');
-    }
-
-    function applyDarkMode() {
-      const frame = document.getElementById('phoneFrame');
-      frame.classList.toggle('dark', state.darkMode);
-      document.body.style.background = state.darkMode ? '#020617' : '';
-      const btn = document.getElementById('themeBtn');
-      if (btn) btn.innerHTML = '<i data-lucide="' + (state.darkMode ? 'sun' : 'moon') + '" class="w-4 h-4"></i>';
-      lucide.createIcons();
-    }
-
-    function toggleDarkMode() {
-      state.darkMode = !state.darkMode;
-      try { localStorage.setItem('sbc_dark_v1', state.darkMode ? '1' : '0'); } catch (e) {}
-      applyDarkMode();
-      switchTab(state.activeTab);
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('appToast');
-      document.getElementById('appToastText').textContent = msg;
-      box.classList.remove('opacity-0', 'translate-y-2');
-      box.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window._toastTimeout);
-      window._toastTimeout = setTimeout(() => {
-        box.classList.add('opacity-0', 'translate-y-2');
-        box.classList.remove('opacity-100', 'translate-y-0');
-      }, 2300);
-    }
-
-    function broadcastPush(title, subtitle) {
-      const banner = document.getElementById('livePushBanner');
-      document.getElementById('pushTitle').textContent = title;
-      document.getElementById('pushSubtitle').textContent = subtitle;
-      banner.classList.remove('hidden');
-      lucide.createIcons();
-      clearTimeout(window._pushTimeout);
-      window._pushTimeout = setTimeout(() => banner.classList.add('hidden'), 4200);
-    }
-
-    function updateRsvp(status) {
-      state.currentUser.rsvp = status;
-      const me = state.students.find(s => s.id === (state.currentUser.id || 1)); window._studentsTouched = true;
-      if (me) me.rsvp = status;
-      persistState();
-      renderCurrentTab();
-      showToast(`RSVP updated: ${status === 'going' ? 'Aa raha hun!' : status === 'maybe' ? 'Shayad' : 'Nahi aa sakta'}`);
-    }
-
-    function adjustGuests(delta) {
-      state.currentUser.guests = Math.max(0, Math.min(5, state.currentUser.guests + delta));
-      const me = state.students.find(s => s.id === (state.currentUser.id || 1)); window._studentsTouched = true;
-      if (me) me.guests = state.currentUser.guests;
-      persistState();
-      renderCurrentTab();
-    }
-
-    function votePoll(pollId, optId) {
-      const poll = state.polls.find(p => p.id === pollId);
-      if (!poll) return;
-      poll.options.forEach(o => {
-        if (o.id === optId && !o.voted) {
-          o.votes += 1;
-          o.voted = true;
-        } else if (o.id !== optId && o.voted) {
-          o.votes -= 1;
-          o.voted = false;
-        }
-      });
-      persistState();
-      renderCurrentTab();
-      showToast('Your vote has been counted!');
-    }
-
-    function addNoticeComment(noticeId) {
-      const input = document.getElementById(`commentInput_${noticeId}`);
-      if (!input || !input.value.trim()) return;
-      const notice = state.notices.find(n => n.id === noticeId);
-      if (!notice) return;
-      notice.comments.push({
-        id: Date.now(),
-        author: state.currentUser.name,
-        batch: state.currentUser.batch,
-        text: clean(input.value.trim()),
-        time: 'Just now'
-      });
-      state.openNoticeComments[noticeId] = true;
-      input.value = '';
-      persistState();
-      renderCurrentTab();
-      showToast('Comment posted!');
-    }
-
-    function sendChatMessage(presetText) {
-      const input = document.getElementById('chatInputField');
-      const msgText = clean(presetText || (input ? input.value.trim() : ''));
-      if (!msgText) return;
-
-      if (window.cloud) {
-        cloud.addChat({ sender: state.currentUser.name, senderId: state.currentUser.id || 0, batch: state.currentUser.batch, text: clean(msgText) })
-          .catch(() => showToast('Message send nahi hua'));
-        if (input) input.value = '';
-        return;
-      }
-      state.chatMessages.push({
-        id: Date.now(),
-        sender: state.currentUser.name,
-        batch: state.currentUser.batch,
-        photo: ((state.students.find(x => x.id === (state.currentUser.id || 1)) || state.students[0] || {}).photo) || 'https://placehold.co/120x120/4F46E5/FFFFFF?text=ME',
-        text: msgText,
-        time: 'Just now',
-        isMe: true
-      });
-      if (input) input.value = '';
-      persistState();
-      renderCurrentTab();
-      setTimeout(() => {
-        const scroller = document.getElementById('chatScrollFeed');
-        if (scroller) scroller.scrollTop = scroller.scrollHeight;
-      }, 40);
-    }
-
-    function toggleEventStatus() {
-      state.eventStatus = state.eventStatus === 'TENTATIVE' ? 'CONFIRMED' : 'TENTATIVE';
-      const pill = document.getElementById('headerStatusPill');
-      if (state.eventStatus === 'CONFIRMED') {
-        pill.textContent = '● CONFIRMED';
-        pill.className = 'px-1.5 py-0.2 rounded-full bg-emerald-500/25 text-emerald-300 font-extrabold border border-emerald-400/40';
+function openStudentForm(id) {
+  if (!state.isAdmin) return;
+  const st = id == null ? {} : (state.students.find(x => x.id === id) || {});
+  const isNew = id == null || !st.id;
+  const photoVal = (st.photo && st.photo.indexOf('data:') !== 0 && st.photo.indexOf('placehold.co') < 0) ? st.photo : '';
+  openSheet(sheetHead(isNew ? 'Add student' : 'Edit student') +
+    fld('sfName', 'Full name *', st.name) +
+    sel('sfBatch', 'Stream', st.batch || 'Math', [['Math', 'Math'], ['Bio', 'Bio']]) +
+    fld('sfRoll', 'Roll no', st.rollNo === '-' ? '' : st.rollNo) + fld('sfCity', 'City / village', st.city === '-' ? '' : st.city) +
+    fld('sfProf', 'Profession / studying', st.profession) + fld('sfPhone', 'Mobile (sirf admin ko dikhega)', st.phone || '', 'tel') +
+    fld('sfPhoto', 'Photo URL (optional)', photoVal) + fld('sfBio', 'Short bio', st.bio) + fld('sfBadge', 'Badge (Organizer, Finance Lead…)', st.badge) +
+    sel('sfRsvp', 'RSVP', st.rsvp || 'maybe', [['going', 'Going'], ['maybe', 'Maybe'], ['no', 'Not coming']]) +
+    fld('sfGuests', 'Guests', st.guests || 0, 'number') + fld('sfFee', 'Total fee ₹', isNew ? (state.perHeadFee || 1500) : st.feeTotal, 'number') +
+    fld('sfPaid', 'Paid ₹', st.feePaid || 0, 'number') + fld('sfTxn', 'Payment ref / note', st.txnRef && st.txnRef !== 'Pending' ? st.txnRef : '') +
+    `<button class="btn full" style="margin-top:14px" onclick="saveStudentForm(${isNew ? 'null' : id})">Save</button>`);
+}
+function saveStudentForm(id) {
+  const name = clean(gv('sfName')); if (!name) { toast('Naam daalein'); return; }
+  const old = id == null ? null : state.students.find(x => x.id === id);
+  const fee = Math.max(0, Number(gv('sfFee')) || 0), paid = Math.max(0, Math.min(fee, Number(gv('sfPaid')) || 0));
+  const phone = clean(gv('sfPhone'));
+  const st = normalizeStudent({
+    id: old ? old.id : state.students.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1,
+    name, batch: gv('sfBatch'), rollNo: gv('sfRoll'), city: gv('sfCity'), profession: gv('sfProf'),
+    phone, phoneMasked: phone ? maskPhone(phone) : (old ? old.phoneMasked : ''),
+    photo: gv('sfPhoto').trim() || (old ? old.photo : ''), bio: gv('sfBio'), badge: gv('sfBadge'),
+    rsvp: gv('sfRsvp'), guests: Number(gv('sfGuests')) || 0, feeTotal: fee, feePaid: paid,
+    txnRef: gv('sfTxn').trim() || (paid > 0 ? 'Cash/UPI (Admin)' : 'Pending')
+  }, state.students.length);
+  if (old) state.students[state.students.indexOf(old)] = st; else state.students.push(st);
+  try { localStorage.setItem(DIRTY_KEY, '1'); } catch (e) {}
+  persistState(); closeModal(); render(); toast(name + (old ? ' update ho gaya' : ' add ho gaya'));
+}
+function deleteStudent(id) {
+  if (!state.isAdmin) return;
+  const st = state.students.find(x => x.id === id); if (!st || !confirm(st.name + ' ko delete karna hai?')) return;
+  state.students = state.students.filter(x => x.id !== id);
+  if (window.cloud) cloud.delPhoto(id).catch(() => {});
+  try { localStorage.setItem(DIRTY_KEY, '1'); } catch (e) {}
+  persistState(); closeModal(); render(); toast('Student delete ho gaya');
+}
+function setStudentPaid(id, amt) {
+  if (!state.isAdmin) return;
+  const st = state.students.find(x => x.id === id); if (!st) return;
+  st.feePaid = Math.max(0, Math.min(st.feeTotal, Number(amt) || 0));
+  st.txnRef = st.feePaid > 0 ? 'Admin entry' : 'Pending';
+  try { localStorage.setItem(DIRTY_KEY, '1'); } catch (e) {}
+  persistState(); openStudentModal(id); render(); toast(st.name + ': ' + inr(st.feePaid) + ' paid');
+}
+function uploadStudentPhoto(id, input) {
+  const file = input.files && input.files[0]; if (!file) return;
+  const st = state.students.find(x => x.id === id); if (!st) return;
+  if (!state.isAdmin && id !== state.currentUser.id) { toast('Sirf apni ya admin photo badal sakta hai'); return; }
+  resizeImage(file, 240, true, 0.75, data => {
+    st.photo = data;
+    if (window.cloud) cloud.setPhoto(st.id, data).catch(() => toast('Photo cloud par save nahi hui'));
+    persistState(); openStudentModal(id); render(); toast('Photo update ho gayi');
+  });
+}
+function resizeImage(file, max, square, q, cb, png) {
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'), g = c.getContext('2d');
+      if (square) {
+        c.width = c.height = max; const k = Math.max(max / img.width, max / img.height), w = img.width * k, hh = img.height * k;
+        g.drawImage(img, (max - w) / 2, (max - hh) / 2, w, hh);
       } else {
-        pill.textContent = '◐ TENTATIVE';
-        pill.className = 'px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-300 font-extrabold border border-amber-400/30';
+        const k = Math.min(1, max / Math.max(img.width, img.height)); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
       }
-      persistState();
-      renderCurrentTab();
-      broadcastPush(`Event Status: ${state.eventStatus}`, 'Shri Balaji College Reunion date status updated!');
-    }
-
-    function publishNewNotice() {
-      const tag = document.getElementById('adminNoticeTag').value;
-      const title = document.getElementById('adminNoticeTitle').value.trim();
-      const body = document.getElementById('adminNoticeBody').value.trim();
-      if (!title || !body) {
-        showToast('Enter notice title and description');
-        return;
-      }
-      state.notices.unshift({
-        id: Date.now(),
-        tag,
-        title,
-        titleHi: title,
-        body,
-        bodyHi: body,
-        author: 'Organizing Committee',
-        time: 'Just now',
-        comments: []
-      });
-      document.getElementById('adminNoticeTitle').value = '';
-      document.getElementById('adminNoticeBody').value = '';
-      persistState();
-      switchTab('home');
-      broadcastPush(`📢 ${title}`, body);
-    }
-
-    function launchNewPoll() {
-      const q = document.getElementById('adminPollQ').value.trim();
-      const o1 = document.getElementById('adminPollO1').value.trim();
-      const o2 = document.getElementById('adminPollO2').value.trim();
-      if (!q || !o1 || !o2) {
-        showToast('Enter poll question and 2 options');
-        return;
-      }
-      state.polls.unshift({
-        id: 'poll_' + Date.now(),
-        question: q,
-        questionHi: q,
-        options: [
-          { id: 'o1_' + Date.now(), label: o1, votes: 1, voted: true },
-          { id: 'o2_' + Date.now(), label: o2, votes: 0, voted: false }
-        ]
-      });
-      document.getElementById('adminPollQ').value = '';
-      document.getElementById('adminPollO1').value = '';
-      document.getElementById('adminPollO2').value = '';
-      persistState();
-      switchTab('home');
-      broadcastPush('📊 New Live Poll Created', q);
-    }
-
-    function uploadStudentPhoto(studentId, input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const st = state.students.find(x => x.id === studentId);
-      if (!st) return;
-      if (!state.isAdmin && studentId !== state.currentUser.id) { showToast('Sirf apni ya Admin photo badal sakta hai'); return; }
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const img = new Image();
-        img.onload = function () {
-          const S = 240, c = document.createElement('canvas');
-          c.width = S; c.height = S;
-          const r = Math.max(S / img.width, S / img.height), w = img.width * r, h = img.height * r;
-          c.getContext('2d').drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
-          const data = c.toDataURL('image/jpeg', 0.72);
-          st.photo = data;
-          if (window.cloud) cloud.setPhoto(st.id, data).catch(() => showToast('Photo cloud par save nahi hui'));
-          persistState();
-          openStudentModal(studentId);
-          renderCurrentTab();
-          showToast(st.name + ' ki photo update ho gayi!');
-        };
-        img.onerror = function () { showToast('Photo padh nahi paaye'); };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applyPresetAvatar(studentId, url) {
-      const st = state.students.find(x => x.id === studentId);
-      if (!st) return;
-      st.photo = url;
-      persistState();
-      openStudentModal(studentId);
-      renderCurrentTab();
-      showToast('Profile avatar updated!');
-    }
-
-    function setStudentPaidAmount(studentId, paidAmt) {
-      const st = state.students.find(x => x.id === studentId);
-      if (!st) return;
-      st.feePaid = Math.max(0, Math.min(st.feeTotal, Number(paidAmt) || 0));
-      localStorage.setItem(DIRTY_KEY, '1');
-      st.txnRef = st.feePaid > 0 ? `UPI-${Math.floor(10000000 + Math.random() * 90000000)}` : 'Pending';
-      if (st.feePaid > 0 && st.rsvp === 'no') st.rsvp = 'going';
-      persistState();
-      openStudentModal(studentId);
-      renderCurrentTab();
-      showToast(`Updated ${st.name}: ₹${st.feePaid} Paid`);
-    }
-
-
-    // ========================================================
-    // ADMIN: ADD / DELETE / EXPORT STUDENTS + students.json LOADER
-    // ========================================================
-    function normalizeStudent(s, i) {
-      const name = esc(s.name) || ('Student ' + (i + 1));
-      const initials = encodeURIComponent(name.slice(0, 2));
-      return {
-        id: Number(s.id) || (i + 1),
-        name: name,
-        badge: esc(s.badge),
-        batch: s.batch === 'Bio' ? 'Bio' : 'Math',
-        rollNo: esc(s.rollNo) || '-',
-        city: esc(s.city) || '-',
-        profession: esc(s.profession) || 'Alumni',
-        rsvp: ['going', 'maybe', 'no'].includes(s.rsvp) ? s.rsvp : 'maybe',
-        guests: Number(s.guests) || 0,
-        feeTotal: Number(s.feeTotal) || state.perHeadFee || 1500,
-        feePaid: Number(s.feePaid) || 0,
-        txnRef: s.txnRef || 'Pending',
-        phone: s.phone ? esc(s.phone) : '',
-        phoneMasked: esc(s.phoneMasked),
-        bio: esc(s.bio) || 'Shri Balaji College, Pacheri Bari — Batch 2018–21',
-        photo: s.photo || ('https://placehold.co/240x240/4F46E5/FFFFFF?text=' + initials)
-      };
-    }
-
-    function maskPhone(p) {
-      const d = String(p || '').replace(/\D/g, '');
-      if (d.length < 10) return '';
-      const last10 = d.slice(-10);
-      return '+91 ' + last10.slice(0, 2) + '••••••' + last10.slice(-2);
-    }
-
-    const INP = 'w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white';
-    function attr(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
-    function gv(id) { const e = document.getElementById(id); return e ? e.value : ''; }
-    function fld(id, label, val, type) {
-      return `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">${label}</label><input id="${id}" type="${type || 'text'}" value="${attr(val)}" class="${INP}" />`;
-    }
-    function sel(id, label, val, opts) {
-      return `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">${label}</label><select id="${id}" class="${INP}">${opts.map(o => `<option value="${o[0]}" ${o[0] === val ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>`;
-    }
-    function showSheet(title, body, saveCall, extra) {
-      document.getElementById('sheetCard').innerHTML = `
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${title}</h3>
-          <button onclick="closeModal()" class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
-        </div>
-        <div class="max-h-[430px] overflow-y-auto no-scrollbar pr-0.5">${body}</div>
-        <button onclick="${saveCall}" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Save</button>
-        ${extra || ''}`;
-      document.getElementById('sheetBackdrop').classList.remove('hidden');
-    }
-
-    function openAddStudentModal() { openStudentForm(null); }
-
-    function openStudentForm(id) {
-      if (!state.isAdmin) return;
-      const st = id == null ? {} : (state.students.find(x => x.id === id) || {});
-      const isNew = id == null || !st.id;
-      const photoVal = (st.photo && st.photo.indexOf('data:') !== 0 && st.photo.indexOf('placehold.co') < 0) ? st.photo : '';
-      showSheet(isNew ? '➕ Add New Student' : '✏️ Edit Student',
-        fld('sfName', 'Full Name *', st.name) +
-        sel('sfBatch', 'Stream', st.batch || 'Math', [['Math', '📐 Math'], ['Bio', '🧬 Bio']]) +
-        fld('sfRoll', 'Roll No', st.rollNo === '-' ? '' : st.rollNo) +
-        fld('sfCity', 'City / Village', st.city === '-' ? '' : st.city) +
-        fld('sfProf', 'Profession / Studying', st.profession) +
-        fld('sfPhone', 'Mobile (sirf admin ko dikhega)', st.phone || '', 'tel') +
-        fld('sfPhoto', 'Photo URL / path (optional)', photoVal) +
-        fld('sfBio', 'Short bio', st.bio) +
-        fld('sfBadge', 'Badge (Organizer, Finance Lead...)', st.badge) +
-        sel('sfRsvp', 'RSVP', st.rsvp || 'maybe', [['going', '🎉 Going'], ['maybe', '🤔 Maybe'], ['no', '🙏 Not coming']]) +
-        fld('sfGuests', 'Guests', st.guests || 0, 'number') +
-        fld('sfFee', 'Total Fee ₹', isNew ? (state.perHeadFee || 1500) : st.feeTotal, 'number') +
-        fld('sfPaid', 'Paid ₹', st.feePaid || 0, 'number') +
-        fld('sfTxn', 'Payment Ref / Note', st.txnRef && st.txnRef !== 'Pending' ? st.txnRef : ''),
-        `saveStudentForm(${isNew ? 'null' : id})`);
-    }
-
-    function saveStudentForm(id) {
-      const name = esc(gv('sfName'));
-      if (!name) { showToast('Student ka naam daalein'); return; }
-      const old = id == null ? null : state.students.find(x => x.id === id);
-      const fee = Math.max(0, Number(gv('sfFee')) || 0);
-      const paid = Math.max(0, Math.min(fee, Number(gv('sfPaid')) || 0));
-      const phone = esc(gv('sfPhone'));
-      const photoIn = gv('sfPhoto').trim();
-      const st = normalizeStudent({
-        id: old ? old.id : state.students.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1,
-        name: name, batch: gv('sfBatch'), rollNo: gv('sfRoll'), city: gv('sfCity'), profession: gv('sfProf'),
-        phone: phone, phoneMasked: phone ? maskPhone(phone) : (old ? old.phoneMasked : ''),
-        photo: photoIn || (old ? old.photo : ''), bio: gv('sfBio'), badge: gv('sfBadge'),
-        rsvp: gv('sfRsvp'), guests: Number(gv('sfGuests')) || 0, feeTotal: fee, feePaid: paid,
-        txnRef: gv('sfTxn').trim() || (paid > 0 ? 'Cash/UPI (Admin)' : 'Pending')
-      }, state.students.length);
-      if (old) state.students[state.students.indexOf(old)] = st; else state.students.push(st);
-      localStorage.setItem(DIRTY_KEY, '1');
-      persistState();
-      closeModal();
-      renderCurrentTab();
-      showToast(name + (old ? ' update ho gaya!' : ' add ho gaya!'));
-    }
-
-    // ---- Notices ----
-    function openNoticeForm(id) {
-      const n = state.notices.find(x => x.id === id); if (!n) return;
-      showSheet('✏️ Edit Notice',
-        fld('nfTag', 'Tag', n.tag) + fld('nfTitle', 'Title', n.title) +
-        `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">Details</label><textarea id="nfBody" rows="4" class="${INP}">${attr(n.body)}</textarea>` +
-        fld('nfAuthor', 'By', n.author), `saveNotice(${id})`);
-    }
-    function saveNotice(id) {
-      const n = state.notices.find(x => x.id === id); if (!n) return;
-      const title = clean(gv('nfTitle')), body = clean(gv('nfBody'));
-      if (!title || !body) { showToast('Title aur details zaroori hain'); return; }
-      n.tag = clean(gv('nfTag')) || 'NOTICE'; n.title = n.titleHi = title; n.body = n.bodyHi = body; n.author = clean(gv('nfAuthor')) || n.author;
-      persistState(); closeModal(); renderCurrentTab(); showToast('Notice update ho gaya');
-    }
-    function deleteNotice(id) {
-      if (!window.confirm('Ye notice delete karna hai?')) return;
-      state.notices = state.notices.filter(x => x.id !== id);
-      persistState(); renderCurrentTab(); showToast('Notice delete ho gaya');
-    }
-    function deleteComment(nid, cid) {
-      const n = state.notices.find(x => x.id === nid); if (!n) return;
-      n.comments = n.comments.filter(c => c.id !== cid);
-      persistState(); renderCurrentTab();
-    }
-
-    // ---- Polls ----
-    function openPollForm(pid) {
-      const p = state.polls.find(x => x.id === pid); if (!p) return;
-      const opts = p.options.map((o, i) => fld('pfL' + i, 'Option ' + (i + 1), o.label) + fld('pfV' + i, 'Votes (option ' + (i + 1) + ')', o.votes, 'number')).join('');
-      showSheet('✏️ Edit Poll', fld('pfQ', 'Question', p.question) + opts + fld('pfNew', 'Naya option jodein (optional)', ''), `savePoll('${pid}')`,
-        `<button onclick="deletePoll('${pid}')" class="mt-2 w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">🗑 Delete Poll</button>`);
-    }
-    function savePoll(pid) {
-      const p = state.polls.find(x => x.id === pid); if (!p) return;
-      const q = clean(gv('pfQ')); if (!q) { showToast('Question likhein'); return; }
-      p.question = p.questionHi = q;
-      p.options.forEach((o, i) => { o.label = clean(gv('pfL' + i)) || o.label; o.votes = Math.max(0, Number(gv('pfV' + i)) || 0); });
-      const extra = clean(gv('pfNew'));
-      if (extra) p.options.push({ id: 'o_' + Date.now(), label: extra, votes: 0, voted: false });
-      persistState(); closeModal(); renderCurrentTab(); showToast('Poll update ho gaya');
-    }
-    function deletePoll(pid) {
-      if (!window.confirm('Ye poll delete karna hai?')) return;
-      state.polls = state.polls.filter(x => x.id !== pid);
-      persistState(); closeModal(); renderCurrentTab();
-    }
-
-    // ---- Expenses ----
-    function openExpenseForm(i) {
-      const ex = i >= 0 ? state.expenses[i] : { title: '', amount: '', status: 'Planned' };
-      showSheet(i >= 0 ? '✏️ Edit Expense' : '➕ Add Expense',
-        fld('xfTitle', 'Title', ex.title) + fld('xfAmt', 'Amount ₹', ex.amount, 'number') +
-        sel('xfStatus', 'Status', ex.status, [['Paid', 'Paid'], ['Booked', 'Booked'], ['Planned', 'Planned']]), `saveExpense(${i})`,
-        i >= 0 ? `<button onclick="deleteExpense(${i})" class="mt-2 w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">🗑 Delete Expense</button>` : '');
-    }
-    function saveExpense(i) {
-      const title = clean(gv('xfTitle')); if (!title) { showToast('Title likhein'); return; }
-      const ex = { title: title, amount: Math.max(0, Number(gv('xfAmt')) || 0), status: gv('xfStatus') };
-      if (i >= 0) state.expenses[i] = ex; else state.expenses.push(ex);
-      persistState(); closeModal(); renderCurrentTab(); showToast('Expense save ho gaya');
-    }
-    function deleteExpense(i) {
-      if (!window.confirm('Ye expense delete karna hai?')) return;
-      state.expenses.splice(i, 1);
-      persistState(); closeModal(); renderCurrentTab();
-    }
-
-    // ---- Event date, fund & schedule ----
-    function openSettingsForm() {
-      const ag = state.agenda.map(a => a.time + ' | ' + a.text).join('\n');
-      showSheet('⚙ Event, Fund & Schedule',
-        fld('stDate', 'Event Date & Time', state.eventDate, 'datetime-local') +
-        fld('stTarget', 'Target Fund ₹', state.targetFund, 'number') +
-        fld('stFee', 'Per Head Fee ₹', state.perHeadFee, 'number') +
-        fld('stBase', 'Pehle se jama (offline) ₹', state.baseHistoricalFund, 'number') +
-        `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">Schedule (har line: samay | kaam)</label><textarea id="stAgenda" rows="5" class="${INP}">${attr(ag)}</textarea>`, 'saveSettings()');
-    }
-    function saveSettings() {
-      const d = gv('stDate'); if (d) state.eventDate = d;
-      state.targetFund = Math.max(1, Number(gv('stTarget')) || state.targetFund);
-      state.perHeadFee = Math.max(0, Number(gv('stFee')) || 0);
-      state.baseHistoricalFund = Math.max(0, Number(gv('stBase')) || 0);
-      const lines = gv('stAgenda').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
-        const k = l.indexOf('|');
-        return k < 0 ? { time: '', text: clean(l) } : { time: clean(l.slice(0, k)), text: clean(l.slice(k + 1)) };
-      });
-      if (lines.length) state.agenda = lines;
-      persistState(); closeModal(); renderCurrentTab(); showToast('Settings save ho gayi');
-    }
-
-    // ---- Chat moderation ----
-    function deleteChatMsg(id) {
-      if (!state.isAdmin) return;
-      if (window.cloud) { cloud.delChat(id).catch(() => showToast('Delete nahi hua')); return; }
-      state.chatMessages = state.chatMessages.filter(m => String(m.id) !== String(id));
-      persistState(); renderCurrentTab();
-    }
-
-    function deleteStudent(id) {
-      if (!state.isAdmin) return;
-      const st = state.students.find(x => x.id === id);
-      if (!st) return;
-      if (!window.confirm(st.name + ' ko delete karna hai?')) return;
-      state.students = state.students.filter(x => x.id !== id);
-      if (window.cloud) cloud.delPhoto(id).catch(() => {});
-      localStorage.setItem(DIRTY_KEY, '1');
-      persistState();
-      closeModal();
-      renderCurrentTab();
-      showToast('Student delete ho gaya');
-    }
-
-    function exportStudents() {
-      const out = state.students.map(s => {
-        const c = Object.assign({}, s);
-        delete c.phone; // full mobile number kabhi public GitHub par na jaye
-        if (typeof c.photo === 'string' && c.photo.indexOf('data:') === 0) {
-          c.photo = 'https://placehold.co/240x240/4F46E5/FFFFFF?text=' + encodeURIComponent(c.name.slice(0, 2));
-        }
-        return c;
-      });
-      const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'students.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('students.json download ho gayi — GitHub par upload karein');
-    }
-
-    async function loadStudentsFile() {
-      try {
-        if (localStorage.getItem(DIRTY_KEY) === '1') return;
-        const res = await fetch('students.json?v=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const arr = await res.json();
-        if (Array.isArray(arr) && arr.length) {
-          state.students = arr.map(normalizeStudent);
-          persistState();
-          renderCurrentTab();
-        }
-      } catch (e) { /* students.json nahi mili — app built-in data se chalega */ }
-    }
-
-
-    // ========================================================
-    // CLOUD SYNC (Firebase Firestore) - sabhi ko same data dikhta hai
-    // ========================================================
-    let cloudPhotos = {};
-    const J = o => JSON.parse(JSON.stringify(o));
-    const cloudLoaded = { meta: false, students: false };
-
-    function pushCloud() {
-      if (!window.cloud || !cloudLoaded.meta || !cloudLoaded.students) return;
-      cloud.setMeta(J({
-        eventStatus: state.eventStatus, perHeadFee: state.perHeadFee, targetFund: state.targetFund,
-        baseHistoricalFund: state.baseHistoricalFund, expenses: state.expenses, notices: state.notices, eventDate: state.eventDate, agenda: state.agenda,
-        polls: state.polls.map(p => Object.assign({}, p, { options: p.options.map(o => ({ id: o.id, label: o.label, votes: o.votes })) }))
-      })).catch(() => showToast('Cloud sync fail (internet check karein)'));
-      if (state.isAdmin || window._studentsTouched) {
-        window._studentsTouched = false;
-        cloud.setStudents(J(state.students.map(s => {
-          const c = Object.assign({}, s);
-          delete c.phone;
-          if (typeof c.photo === 'string' && c.photo.indexOf('data:') === 0) c.photo = '';
-          return c;
-        }))).catch(() => showToast('Students cloud par save nahi hue'));
-      }
-    }
-
-    function applyCloudPhotos() {
-      state.students.forEach(s => { if (cloudPhotos[s.id]) s.photo = cloudPhotos[s.id]; });
-    }
-
-    function refreshUi() {
-      if (!document.getElementById('sheetBackdrop').classList.contains('hidden')) return;
-      const vals = {};
-      document.querySelectorAll('#screenContent input[id], #screenContent textarea[id], #screenContent select[id]').forEach(e => { vals[e.id] = e.value; });
-      const act = document.activeElement && document.activeElement.id;
-      renderCurrentTab();
-      Object.keys(vals).forEach(id => { const e = document.getElementById(id); if (e && vals[id]) e.value = vals[id]; });
-      if (act) { const a = document.getElementById(act); if (a && a.focus) a.focus(); }
-    }
-
-    function startCloud() {
-      if (!window.cloud) return;
-      cloud.onMeta(m => {
-        let myVotes = {};
-        try { myVotes = JSON.parse(localStorage.getItem(VOTE_KEY) || '{}'); } catch (e) {}
-        if (m) {
-          ['eventStatus', 'perHeadFee', 'targetFund', 'baseHistoricalFund', 'expenses', 'notices', 'eventDate', 'agenda'].forEach(k => { if (m[k] !== undefined) state[k] = m[k]; });
-          if (m.polls) state.polls = m.polls.map(p => Object.assign({}, p, { options: p.options.map(o => Object.assign({}, o, { voted: myVotes[p.id] === o.id })) }));
-          localSave();
-        }
-        cloudLoaded.meta = true;
-        refreshUi();
-      });
-      cloud.onStudents(list => {
-        if (list && list.length) {
-          const oldPhones = {};
-          state.students.forEach(s => { if (s.phone) oldPhones[s.id] = s.phone; });
-          state.students = list.map((s, i) => { const n = normalizeStudent(s, i); if (oldPhones[n.id]) n.phone = oldPhones[n.id]; return n; });
-          applyCloudPhotos();
-          localSave();
-        } else {
-          state.students = state.students.filter(s => s.id === 1);
-        }
-        cloudLoaded.students = true;
-        chooseIdentity();
-        refreshUi();
-      });
-      cloud.onPhotos(map => { cloudPhotos = map; applyCloudPhotos(); localSave(); refreshUi(); });
-      cloud.onChat(arr => {
-        state.chatMessages = arr.map(m => {
-          const st = state.students.find(x => x.id === m.senderId);
-          return {
-            id: m.id, sender: clean(m.sender) || 'Student', batch: m.batch === 'Bio' ? 'Bio' : 'Math',
-            photo: (st && st.photo) || ('https://placehold.co/80x80/4F46E5/FFFFFF?text=' + encodeURIComponent(clean(m.sender).slice(0, 2))),
-            text: clean(m.text), isMe: !!m.senderId && m.senderId === state.currentUser.id,
-            time: new Date(m.ts || Date.now()).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })
-          };
-        });
-        refreshUi();
-        const sc = document.getElementById('chatScrollFeed');
-        if (sc) sc.scrollTop = sc.scrollHeight;
-      });
-    }
-
-    function setMe(id) {
-      const st = state.students.find(x => x.id === id);
-      if (!st) return;
-      localStorage.setItem(ME_KEY, String(id));
-      state.currentUser = { id: st.id, name: st.name, batch: st.batch, rsvp: st.rsvp, guests: st.guests };
-      localSave();
-      closeModal();
-      renderCurrentTab();
-      showToast('Welcome, ' + st.name + '!');
-    }
-
-    function chooseIdentity() {
-      const saved = Number(localStorage.getItem(ME_KEY));
-      const mine = state.students.find(x => x.id === saved);
-      if (mine) {
-        state.currentUser = { id: mine.id, name: mine.name, batch: mine.batch, rsvp: mine.rsvp, guests: mine.guests };
-        return;
-      }
-      if (!state.students.length || window._skipPick) return;
-      window.pickMeFilter = window.pickMeFilter || '';
-      const q = window.pickMeFilter.toLowerCase();
-      const items = state.students.filter(s => s.name.toLowerCase().includes(q)).map(s =>
-        `<button onclick="setMe(${s.id})" class="w-full text-left px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold dark:text-white">${s.name} <span class="text-[10px] text-slate-500">(${s.batch})</span></button>`).join('');
-      document.getElementById('sheetCard').innerHTML = `
-        <h3 class="font-display font-extrabold text-sm text-slate-900 dark:text-white mb-1">Aap kaun ho? / Who are you?</h3>
-        <p class="text-[11px] text-slate-500 mb-2">Apna naam chunein (chat aur RSVP ke liye). Naam na mile to Admin se add karwayein.</p>
-        <input id="pickMeInput" type="text" value="${esc(window.pickMeFilter)}" placeholder="Naam search karein..." oninput="window.pickMeFilter=this.value; chooseIdentity(); var e=document.getElementById('pickMeInput'); if(e){e.focus(); e.setSelectionRange(e.value.length,e.value.length);}" class="w-full mb-2 px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white" />
-        <div class="space-y-1.5 max-h-[360px] overflow-y-auto no-scrollbar">${items || '<p class="text-xs text-slate-500">Koi naam nahi mila</p>'}</div>
-        <button onclick="window._skipPick=true; state.currentUser={id:-1,name:'Guest',batch:'Math',rsvp:'maybe',guests:0}; closeModal();" class="mt-2 w-full py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold">Skip (sirf dekhna hai)</button>`;
-      document.getElementById('sheetBackdrop').classList.remove('hidden');
-    }
-
-    function shareInviteWhatsApp() {
-      const msg = encodeURIComponent(
-        `🎓 *Shri Balaji College, Pacheri Bari — Batch 2018–2021 Reunion!*\n` +
-        `📅 Target Date: ${fmtDate()} (${state.eventStatus})\n` +
-        `🥗 100% Pure Veg Gala Menu • Safe Batch Chat • Live Polls\n\n` +
-        `Apna RSVP aur Photo update karein!\n_App Designed & Developed by Ajay Yadav_`
-      );
-      window.open(`https://wa.me/?text=${msg}`, '_blank');
-    }
-
-    function getFundSummary() {
-      const listedCollected = state.students.reduce((acc, s) => acc + Number(s.feePaid || 0), 0);
-      const totalCollected = state.baseHistoricalFund + listedCollected;
-      const stillNeeded = Math.max(0, state.targetFund - totalCollected);
-      const pct = Math.min(100, Math.round((totalCollected / state.targetFund) * 100));
-      return { totalCollected, stillNeeded, pct };
-    }
-
-    // ========================================================
-    // 3. TAB RENDERERS
-    // ========================================================
-    function renderCurrentTab() {
-      const root = document.getElementById('screenContent');
-      root.innerHTML = '';
-      const box = document.createElement('div');
-      box.className = 'space-y-3.5 animate-screen';
-
-      if (state.activeTab === 'home') box.innerHTML = renderHome();
-      if (state.activeTab === 'students') box.innerHTML = renderStudents();
-      if (state.activeTab === 'chat') box.innerHTML = renderChat();
-      if (state.activeTab === 'funds') box.innerHTML = renderFunds();
-      if (state.activeTab === 'track') box.innerHTML = renderTrack();
-
-      root.appendChild(box);
-      lucide.createIcons();
-
-      if (state.activeTab === 'chat') {
-        const scroller = document.getElementById('chatScrollFeed');
-        if (scroller) scroller.scrollTop = scroller.scrollHeight;
-      }
-    }
-
-    // --- TAB 1: HOME ---
-    function renderHome() {
-      const eventDate = new Date(state.eventDate || '2027-02-17T11:00');
-      const nowDate = new Date();
-      const diff = Math.max(0, eventDate - nowDate);
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const funds = getFundSummary();
-
-      return `
-        <!-- Hero Countdown & Event Card -->
-        <div class="bg-gradient-to-br from-indigo-600 via-indigo-800 to-slate-900 text-white rounded-2xl p-4 shadow-md space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-indigo-100 flex items-center gap-1.5">
-              <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-amber-300"></i>
-              ${t('countdownLabel')}
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${state.eventStatus==='CONFIRMED' ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'}">
-              ${state.eventStatus === 'CONFIRMED' ? '● CONFIRMED' : '◐ TENTATIVE'}
-            </span>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-white/10 backdrop-blur rounded-xl py-2 border border-white/10">
-              <div class="font-display text-2xl font-extrabold text-amber-300">${d}</div>
-              <div class="text-[10px] uppercase tracking-wider text-indigo-200">${t('days')}</div>
-            </div>
-            <div class="bg-white/10 backdrop-blur rounded-xl py-2 border border-white/10">
-              <div class="font-display text-2xl font-extrabold">${h}</div>
-              <div class="text-[10px] uppercase tracking-wider text-indigo-200">${t('hours')}</div>
-            </div>
-            <div class="bg-white/10 backdrop-blur rounded-xl py-2 border border-white/10">
-              <div class="font-display text-2xl font-extrabold">${m}</div>
-              <div class="text-[10px] uppercase tracking-wider text-indigo-200">${t('mins')}</div>
-            </div>
-          </div>
-
-          <div onclick="switchTab('funds')" class="cursor-pointer pt-2 border-t border-white/15 flex items-center justify-between text-[11px]">
-            <span>Fund: <strong class="text-emerald-300">₹${funds.totalCollected.toLocaleString('en-IN')}</strong> / ₹${(state.targetFund/1000).toFixed(0)}k</span>
-            <span class="px-2 py-0.5 rounded-lg bg-amber-400 text-indigo-950 font-extrabold text-[10px]">
-              ₹${funds.stillNeeded.toLocaleString('en-IN')} Needed →
-            </span>
-          </div>
-        </div>
-
-        <!-- 1-Tap RSVP Card (100% Pure Veg Enforced) -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="font-display font-bold text-sm text-slate-900 dark:text-white">${t('rsvpHeading')}</h2>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 text-[10px] font-extrabold border border-emerald-300/60">
-              🥗 ${t('pureVegTag')}
-            </span>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="updateRsvp('going')" class="py-2 px-1.5 rounded-xl text-xs font-bold border transition flex flex-col items-center gap-0.5 ${state.currentUser.rsvp==='going' ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">
-              <span>🎉</span>
-              <span>${t('yesBtn')}</span>
-            </button>
-            <button onclick="updateRsvp('maybe')" class="py-2 px-1.5 rounded-xl text-xs font-bold border transition flex flex-col items-center gap-0.5 ${state.currentUser.rsvp==='maybe' ? 'bg-amber-500 text-indigo-950 border-amber-600 shadow-xs' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">
-              <span>🤔</span>
-              <span>${t('maybeBtn')}</span>
-            </button>
-            <button onclick="updateRsvp('no')" class="py-2 px-1.5 rounded-xl text-xs font-bold border transition flex flex-col items-center gap-0.5 ${state.currentUser.rsvp==='no' ? 'bg-rose-500 text-white border-rose-600 shadow-xs' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">
-              <span>🙏</span>
-              <span>${t('noBtn')}</span>
-            </button>
-          </div>
-
-          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-            <span class="text-slate-500 font-medium">${t('extraGuests')}</span>
-            <div class="flex items-center gap-2.5">
-              <button onclick="adjustGuests(-1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold dark:text-white">-</button>
-              <span class="font-display font-extrabold text-sm text-indigo-700 dark:text-amber-400">+${state.currentUser.guests}</span>
-              <button onclick="adjustGuests(1)" class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold">+</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Date & Venue Polls -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h2 class="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-              <i data-lucide="bar-chart-2" class="w-4 h-4 text-indigo-600 dark:text-amber-400"></i>
-              ${t('pollsHeading')}
-            </h2>
-            <span class="text-[10px] font-bold text-indigo-600 dark:text-amber-400">Tap to Vote</span>
-          </div>
-
-          ${state.polls.map(poll => {
-            const totalVotes = poll.options.reduce((s, o) => s + o.votes, 0);
-            return `
-              <div class="space-y-2 pb-3 border-b border-slate-100 dark:border-slate-800 last:border-0 last:pb-0">
-                <div class="flex items-start justify-between gap-2"><p class="text-xs font-bold text-slate-800 dark:text-slate-100">${state.lang === 'hi' ? (poll.questionHi || poll.question) : poll.question}</p>${state.isAdmin ? `<button onclick="openPollForm('${poll.id}')" class="shrink-0 px-2 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-[10px] font-bold">✏️ Edit</button>` : ''}</div>
-                ${poll.options.map(opt => {
-                  const pct = totalVotes ? Math.round((opt.votes / totalVotes) * 100) : 0;
-                  return `
-                    <button onclick="votePoll('${poll.id}', '${opt.id}')" class="w-full text-left relative overflow-hidden rounded-xl border ${opt.voted ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60'} p-2.5 transition active:scale-[0.99]">
-                      <div class="absolute inset-y-0 left-0 ${opt.voted ? 'bg-indigo-500/20' : 'bg-slate-400/10'} transition-all duration-300" style="width:${pct}%"></div>
-                      <div class="relative flex items-center justify-between text-xs font-semibold">
-                        <span class="flex items-center gap-2 text-slate-800 dark:text-slate-100">
-                          <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${opt.voted ? 'bg-indigo-600 text-white font-bold' : 'border border-slate-400'}">
-                            ${opt.voted ? '✓' : ''}
-                          </span>
-                          ${opt.label}
-                        </span>
-                        <span class="font-display font-extrabold text-indigo-700 dark:text-amber-300">${pct}% <span class="text-[10px] font-normal text-slate-500">(${opt.votes})</span></span>
-                      </div>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            `;
-          }).join('')}
-        </div>
-
-        <!-- Official Notice Board with Interactive Comments -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-              <i data-lucide="megaphone" class="w-4 h-4 text-amber-500"></i>
-              ${t('noticesHeading')}
-            </h2>
-            <button onclick="shareInviteWhatsApp()" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-2xs">
-              <i data-lucide="share-2" class="w-3 h-3"></i> ${t('shareWa')}
-            </button>
-          </div>
-
-          <div class="space-y-3">
-            ${state.notices.map(n => {
-              const isOpen = !!state.openNoticeComments[n.id];
-              return `
-                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="px-2 py-0.5 rounded-md bg-indigo-950 text-amber-300 text-[9px] font-extrabold">${n.tag}</span>
-                    <span class="text-[10px] text-slate-400">${n.time}</span>
-                  </div>
-                  ${state.isAdmin ? `<div class="flex gap-1.5"><button onclick="openNoticeForm(${n.id})" class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-[10px] font-bold">✏️ Edit</button><button onclick="deleteNotice(${n.id})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold">🗑 Delete</button></div>` : ''}
-                  <h3 class="font-bold text-xs text-slate-900 dark:text-white">${state.lang === 'hi' ? n.titleHi : n.title}</h3>
-                  <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${state.lang === 'hi' ? n.bodyHi : n.body}</p>
-
-                  <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-700 flex items-center justify-between text-[10px]">
-                    <span class="text-slate-500">By ${n.author}</span>
-                    <button onclick="state.openNoticeComments[${n.id}] = !state.openNoticeComments[${n.id}]; renderCurrentTab();" class="font-bold text-indigo-600 dark:text-amber-400 flex items-center gap-1">
-                      <i data-lucide="message-square" class="w-3 h-3"></i> Comments (${n.comments.length})
-                    </button>
-                  </div>
-
-                  ${isOpen ? `
-                    <div class="pt-2 space-y-2">
-                      <div class="space-y-1.5 max-h-32 overflow-y-auto">
-                        ${n.comments.map(c => `
-                          <div class="bg-white dark:bg-slate-900 p-2 rounded-xl text-[11px] border border-slate-100 dark:border-slate-800">
-                            <div class="flex items-center justify-between">
-                              <span class="font-bold text-slate-800 dark:text-slate-200">${c.author} <span class="text-[9px] px-1.5 py-0.2 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">${c.batch}</span></span>
-                              <span class="text-[9px] text-slate-400">${c.time}${state.isAdmin ? ` <button onclick="deleteComment(${n.id}, ${c.id})" class="text-rose-600 font-bold">✕</button>` : ''}</span>
-                            </div>
-                            <p class="text-slate-600 dark:text-slate-300 mt-0.5">${c.text}</p>
-                          </div>
-                        `).join('')}
-                      </div>
-                      <div class="flex gap-1.5">
-                        <input id="commentInput_${n.id}" type="text" placeholder="Write a comment (no phone shown)..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] dark:text-white" onkeydown="if(event.key==='Enter') addNoticeComment(${n.id})" />
-                        <button onclick="addNoticeComment(${n.id})" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold">Post</button>
-                      </div>
-                    </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <!-- Creator Credit Footer -->
-        <div class="text-center py-2 text-[11px] text-slate-400">
-          Shri Balaji College, Pacheri Bari • Designed &amp; Developed by <strong class="text-indigo-600 dark:text-amber-400">Ajay Yadav</strong>
-        </div>
-      `;
-    }
-
-    // --- TAB 2: STUDENTS DIRECTORY (Math / Bio Stream Filter ONLY Here) ---
-    function renderStudents() {
-      const mathTotal = state.students.filter(s => s.batch === 'Math').length;
-      const bioTotal = state.students.filter(s => s.batch === 'Bio').length;
-
-      const list = state.students.filter(s => {
-        const matchStream = state.studentStreamFilter === 'all' || s.batch === state.studentStreamFilter;
-        const q = state.studentSearch.toLowerCase();
-        const matchSearch = s.name.toLowerCase().includes(q) || s.city.toLowerCase().includes(q) || s.profession.toLowerCase().includes(q);
-        return matchStream && matchSearch;
-      });
-
-      return `
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">${t('studentsHeading')}</h2>
-              <p class="text-[11px] text-slate-500">Tap any student card to view details &amp; upload photo</p>
-            </div>
-            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300 text-[10px] font-extrabold">
-              ${list.length} Shown
-            </span>
-          </div>
-
-          ${state.isAdmin ? `
-            <div class="flex gap-2">
-              <button onclick="openAddStudentModal()" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">➕ Add Student</button>
-              <button onclick="exportStudents()" class="flex-1 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold text-xs">⬇ Export students.json</button>
-            </div>
-          ` : ''}
-
-          <!-- Search Input -->
-          <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
-            <input
-              type="text"
-              id="studentSearchInput"
-              value="${esc(state.studentSearch)}"
-              oninput="state.studentSearch = this.value; renderCurrentTab(); (function(){ var e = document.getElementById('studentSearchInput'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } })();"
-              placeholder="Search student name, city or profession..."
-              class="w-full pl-9 pr-3 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-indigo-500 dark:text-white"
-            />
-          </div>
-
-          <!-- Stream Filter Pills (ONLY in Students Tab) -->
-          <div class="grid grid-cols-3 gap-1.5 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-2xl text-xs font-bold">
-            <button onclick="state.studentStreamFilter='all'; renderCurrentTab();" class="py-1.5 rounded-xl transition ${state.studentStreamFilter==='all' ? 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-amber-400 shadow-2xs' : 'text-slate-600 dark:text-slate-400'}">
-              All (${state.students.length})
-            </button>
-            <button onclick="state.studentStreamFilter='Math'; renderCurrentTab();" class="py-1.5 rounded-xl transition ${state.studentStreamFilter==='Math' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-400'}">
-              📐 Math (${mathTotal})
-            </button>
-            <button onclick="state.studentStreamFilter='Bio'; renderCurrentTab();" class="py-1.5 rounded-xl transition ${state.studentStreamFilter==='Bio' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-600 dark:text-slate-400'}">
-              🧬 Bio (${bioTotal})
-            </button>
-          </div>
-
-          <!-- Student Cards List -->
-          <div class="space-y-2.5">
-            ${list.map(st => {
-              const due = Math.max(0, st.feeTotal - st.feePaid);
-              const payPill = due === 0
-                ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">✓ ₹${st.feePaid} Paid</span>`
-                : st.feePaid > 0
-                ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">◐ ₹${st.feePaid} / ₹${st.feeTotal}</span>`
-                : `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">Due ₹${due}</span>`;
-
-              return `
-                <div onclick="openStudentModal(${st.id})" class="cursor-pointer bg-white dark:bg-slate-900 hover:border-indigo-400 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2.5 shadow-2xs transition active:scale-[0.99]">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div class="relative shrink-0">
-                      <img src="${st.photo}" onerror="this.src='https://placehold.co/100x100/4F46E5/FFFFFF?text=${encodeURIComponent(st.name.slice(0,2))}'" alt="${st.name}" class="w-12 h-12 rounded-2xl object-cover border-2 ${st.batch==='Math' ? 'border-indigo-400' : 'border-emerald-400'}" />
-                      <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center border border-white ${st.rsvp==='going' ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-indigo-950'}">
-                        ${st.rsvp==='going' ? '✓' : '?'}
-                      </span>
-                    </div>
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <h3 class="font-bold text-xs text-slate-900 dark:text-white truncate">${st.name}</h3>
-                        <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold ${st.batch==='Math' ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'}">
-                          ${st.batch === 'Math' ? '📐 Math' : '🧬 Bio'}
-                        </span>
-                      </div>
-                      <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${st.profession}</p>
-                      <div class="flex items-center gap-2 mt-1">
-                        <span class="text-[10px] text-slate-500">📍 ${st.city}</span>
-                        ${payPill}
-                      </div>
-                    </div>
-                  </div>
-                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // --- TAB 3: PRIVACY-FIRST BATCH CHAT (No Phone Numbers Shown) ---
-    function renderChat() {
-      const quickChips = ['🎉 Excited!', '📍 Venue?', '📸 Purani Yaadein', '🥗 Pure Veg Best!'];
-
-      return `
-        <div class="flex flex-col h-[590px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-2xs">
-          <!-- Chat Header & Privacy Shield Notice -->
-          <div class="p-3 bg-indigo-50/90 dark:bg-indigo-950/60 border-b border-indigo-100 dark:border-indigo-900 shrink-0">
-            <div class="flex items-center justify-between">
-              <h2 class="font-display font-bold text-xs text-indigo-950 dark:text-white flex items-center gap-1.5">
-                <i data-lucide="shield" class="w-4 h-4 text-emerald-600"></i>
-                ${t('chatHeading')}
-              </h2>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">🔒 Numbers Hidden</span>
-            </div>
-            <p class="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5">${t('chatPrivacyNote')}</p>
-          </div>
-
-          <!-- Messages Feed -->
-          <div id="chatScrollFeed" class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-3 bg-slate-50/60 dark:bg-slate-950/50">
-            ${state.chatMessages.map(msg => `
-              <div class="flex items-start gap-2 ${msg.isMe ? 'flex-row-reverse' : ''}">
-                <img src="${msg.photo}" onerror="this.src='https://placehold.co/80x80/4F46E5/FFFFFF?text=${encodeURIComponent(msg.sender.slice(0,2))}'" alt="${msg.sender}" class="w-8 h-8 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-slate-700" />
-                <div class="max-w-[78%] ${msg.isMe ? 'items-end' : 'items-start'} flex flex-col">
-                  <div class="flex items-center gap-1.5 mb-0.5 px-1">
-                    <span class="text-[10px] font-bold text-slate-700 dark:text-slate-300">${msg.sender}</span>
-                    <span class="text-[8px] font-extrabold px-1.5 py-0.2 rounded ${msg.batch==='Math' ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-700'}">${msg.batch}</span>
-                  </div>
-                  <div class="px-3 py-2 rounded-2xl text-xs leading-relaxed ${msg.isMe ? 'bg-indigo-600 text-white rounded-tr-xs' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 rounded-tl-xs'}">
-                    ${msg.text}
-                  </div>
-                  <span class="text-[9px] text-slate-400 mt-0.5 px-1">${msg.time}${state.isAdmin ? ` <button onclick="deleteChatMsg('${msg.id}')" class="text-rose-600 font-bold">✕ delete</button>` : ''}</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- Quick Reaction Chips & Composer -->
-          <div class="p-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-2 shrink-0">
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-              ${quickChips.map(chip => `
-                <button onclick="sendChatMessage('${chip}')" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-[10px] font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap transition">
-                  ${chip}
-                </button>
-              `).join('')}
-            </div>
-            <div class="flex items-center gap-1.5">
-              <input id="chatInputField" type="text" placeholder="Message batchmates safely..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 dark:text-white" onkeydown="if(event.key==='Enter') sendChatMessage()" />
-              <button onclick="sendChatMessage()" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition active:scale-95">
-                <i data-lucide="send" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // --- TAB 4: FUNDS & CONTRIBUTION TRACKER ---
-    function renderFunds() {
-      const summary = getFundSummary();
-      const filteredStudents = state.students.filter(s => {
-        if (state.fundFilter === 'paid') return s.feePaid >= s.feeTotal;
-        if (state.fundFilter === 'partial') return s.feePaid > 0 && s.feePaid < s.feeTotal;
-        if (state.fundFilter === 'due') return s.feePaid === 0;
-        return true;
-      });
-
-      return `
-        <div class="space-y-3.5">
-          <!-- Financial Summary Hero -->
-          <div class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white rounded-2xl p-4 shadow-md space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="font-display font-bold text-sm">${t('fundsHeading')}</h2>
-              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold">₹${state.perHeadFee}/student</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <span class="text-[10px] uppercase text-emerald-300 font-bold">${t('collected')}</span>
-                <div class="font-display text-xl font-extrabold">₹${summary.totalCollected.toLocaleString('en-IN')}</div>
-                <span class="text-[10px] text-emerald-200">Target: ₹${state.targetFund.toLocaleString('en-IN')}</span>
-              </div>
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <span class="text-[10px] uppercase text-amber-300 font-bold">${t('needed')}</span>
-                <div class="font-display text-xl font-extrabold text-amber-300">₹${summary.stillNeeded.toLocaleString('en-IN')}</div>
-                <span class="text-[10px] text-emerald-200">${summary.pct}% Goal Reached</span>
-              </div>
-            </div>
-
-            <div class="w-full h-2.5 bg-black/35 rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full transition-all duration-500" style="width:${summary.pct}%"></div>
-            </div>
-
-            <button onclick="openUpiPayModal()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-display font-extrabold text-xs shadow flex items-center justify-center gap-2 transition active:scale-[0.99]">
-              <i data-lucide="qr-code" class="w-4 h-4"></i>
-              ${t('payUpiBtn')}
-            </button>
-          </div>
-
-          <!-- Planned Expense Breakdown -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 space-y-2">
-            <h3 class="font-display font-bold text-xs text-slate-900 dark:text-white">Budget &amp; Expense Breakdown</h3>
-            <div class="space-y-1.5 text-xs">
-              ${state.expenses.map(ex => `
-                <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
-                  <span class="text-slate-600 dark:text-slate-300 truncate pr-2">${ex.title} <span class="text-[9px] text-slate-400">(${ex.status || ''})</span></span>
-                  <span class="font-bold text-slate-900 dark:text-white shrink-0">₹${Number(ex.amount || 0).toLocaleString('en-IN')} ${state.isAdmin ? `<button onclick="openExpenseForm(${state.expenses.indexOf(ex)})" class="ml-1 text-indigo-600">✏️</button>` : ''}</span>
-                </div>
-              `).join('')}
-              ${state.isAdmin ? `<button onclick="openExpenseForm(-1)" class="w-full mt-1 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">➕ Add Expense</button>` : ''}
-            </div>
-          </div>
-
-          <!-- Student-wise Contribution Tracker -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-xs text-slate-900 dark:text-white">Student Contribution Ledger</h3>
-              <span class="text-[10px] text-indigo-600 dark:text-amber-400 font-bold">Tap card to inspect</span>
-            </div>
-
-            <div class="flex gap-1.5 text-[10px] font-bold">
-              ${[
-                { id: 'all', label: 'All' },
-                { id: 'paid', label: '✅ Full Paid' },
-                { id: 'partial', label: '🌓 Partial' },
-                { id: 'due', label: '⏳ Due' }
-              ].map(f => `
-                <button onclick="state.fundFilter='${f.id}'; renderCurrentTab();" class="px-2.5 py-1 rounded-lg transition ${state.fundFilter===f.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
-                  ${f.label}
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="space-y-2">
-              ${filteredStudents.map(st => {
-                const due = Math.max(0, st.feeTotal - st.feePaid);
-                return `
-                  <div onclick="openStudentModal(${st.id})" class="cursor-pointer flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50/60 border border-slate-200/60 dark:border-slate-800 transition">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <img src="${st.photo}" class="w-9 h-9 rounded-xl object-cover shrink-0" alt="${st.name}" />
-                      <div class="min-w-0">
-                        <p class="font-bold text-xs text-slate-900 dark:text-white truncate">${st.name}</p>
-                        <p class="text-[10px] text-slate-500">${st.batch} • ${st.rollNo}</p>
-                      </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      ${due === 0
-                        ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">₹${st.feePaid} PAID</span>`
-                        : `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[10px] font-extrabold">₹${st.feePaid} (Due ₹${due})</span>`
-                      }
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // --- TAB 5: TRACK+ (LIVE METRICS, QR PASS, AGENDA & ADMIN STUDIO) ---
-    function renderTrack() {
-      const confirmedStudents = state.students.filter(s => s.rsvp === 'going').length + 38;
-      const extraGuests = state.students.reduce((sum, s) => sum + (s.rsvp === 'going' ? s.guests : 0), 0) + 12;
-      const totalVegPlates = confirmedStudents + extraGuests;
-      const pendingRsvps = state.students.filter(s => s.rsvp === 'maybe').length + 9;
-
-      return `
-        <div class="space-y-3.5">
-          <!-- Master Live Metrics Grid -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 space-y-3">
-            <h2 class="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-              <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i>
-              ${t('trackHeading')}
-            </h2>
-
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900">
-                <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-300 uppercase">Confirmed Students</span>
-                <div class="font-display text-xl font-extrabold text-indigo-950 dark:text-white mt-0.5">${confirmedStudents}</div>
-              </div>
-              <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
-                <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase">🥗 Pure Veg Plates</span>
-                <div class="font-display text-xl font-extrabold text-emerald-900 dark:text-emerald-300 mt-0.5">${totalVegPlates}</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span class="text-[10px] font-bold text-slate-500 uppercase">Extra Guests</span>
-                <div class="font-display text-lg font-extrabold dark:text-white mt-0.5">+${extraGuests} Family</div>
-              </div>
-              <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
-                <span class="text-[10px] font-bold text-amber-700 dark:text-amber-300 uppercase">Pending RSVPs</span>
-                <div class="font-display text-lg font-extrabold text-amber-800 dark:text-amber-300 mt-0.5">${pendingRsvps} Maybe</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Digital QR Entry Pass Card -->
-          <div onclick="openQrPassModal()" class="cursor-pointer bg-gradient-to-r from-indigo-950 to-indigo-800 text-white rounded-2xl p-4 flex items-center justify-between shadow-sm">
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-extrabold">Entry Gate Pass</span>
-              <h3 class="font-display font-bold text-sm mt-0.5">${state.currentUser.name} • Batch 2018–21</h3>
-              <p class="text-[11px] text-indigo-200">Shri Balaji College, Pacheri Bari</p>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-white text-indigo-950 flex items-center justify-center shrink-0">
-              <i data-lucide="qr-code" class="w-6 h-6"></i>
-            </div>
-          </div>
-
-          <!-- Event Day Agenda & Maps -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-xs text-slate-900 dark:text-white">${fmtDate()} Schedule</h3>
-              <a href="https://maps.google.com/?q=Pacheri+Bari+Rajasthan" target="_blank" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1">
-                <i data-lucide="map-pin" class="w-3 h-3"></i> Google Maps ↗
-              </a>
-            </div>
-            <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-              ${state.agenda.map(a => `<p><strong class="text-indigo-600 dark:text-amber-400">${a.time}:</strong> ${a.text}</p>`).join('')}
-            </div>
-          </div>
-
-          <!-- Organizer Admin Control Panel -->
-          ${state.isAdmin ? `
-            <div class="bg-amber-50/90 dark:bg-slate-900 border-2 border-amber-400 rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display font-extrabold text-xs text-indigo-950 dark:text-amber-300 flex items-center gap-1.5">
-                  <i data-lucide="sliders" class="w-4 h-4 text-amber-600"></i>
-                  Organizer Control Center (Zero-Code)
-                </h3>
-                <button onclick="toggleEventStatus()" class="px-2.5 py-1 rounded-lg bg-indigo-950 text-amber-300 text-[10px] font-extrabold">
-                  Status: ${state.eventStatus} ↻
-                </button>
-              </div>
-
-              <button onclick="openSettingsForm()" class="w-full py-2 rounded-xl bg-indigo-950 text-amber-300 font-bold text-xs">⚙ Event Date, Fund &amp; Schedule Edit</button>
-
-              <!-- Publish Notice -->
-              <div class="space-y-1.5 pt-2 border-t border-amber-200 dark:border-slate-800">
-                <p class="text-[11px] font-bold text-slate-700 dark:text-slate-200">1. Broadcast New Official Notice</p>
-                <div class="grid grid-cols-3 gap-1.5">
-                  <select id="adminNoticeTag" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold dark:text-white">
-                    <option value="URGENT">URGENT</option>
-                    <option value="VENUE">VENUE</option>
-                    <option value="FINANCE">FINANCE</option>
-                  </select>
-                  <input id="adminNoticeTitle" type="text" placeholder="Notice Title..." class="col-span-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white" />
-                </div>
-                <textarea id="adminNoticeBody" rows="2" placeholder="Write announcement details..." class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white"></textarea>
-                <button onclick="publishNewNotice()" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
-                  Publish Notice Live
-                </button>
-              </div>
-
-              <!-- Launch Poll -->
-              <div class="space-y-1.5 pt-2 border-t border-amber-200 dark:border-slate-800">
-                <p class="text-[11px] font-bold text-slate-700 dark:text-slate-200">2. Launch Custom Live Poll</p>
-                <input id="adminPollQ" type="text" placeholder="Poll Question (e.g., Dress Code?)" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white" />
-                <div class="grid grid-cols-2 gap-1.5">
-                  <input id="adminPollO1" type="text" placeholder="Option 1" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white" />
-                  <input id="adminPollO2" type="text" placeholder="Option 2" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white" />
-                </div>
-                <button onclick="launchNewPoll()" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold text-xs">
-                  Launch Poll on Home
-                </button>
-              </div>
-
-              <button onclick="resetAllData()" class="w-full py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 font-bold text-[11px]">Reset Local Data (is phone ka)</button>
-            </div>
-          ` : `
-            <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-3 flex items-center justify-between text-xs">
-              <span class="text-indigo-950 dark:text-indigo-200 font-medium">Are you one of the Organizers?</span>
-              <button onclick="toggleRole()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-[11px]">Unlock Admin</button>
-            </div>
-          `}
-
-          <!-- Prominent Creator Attribution Card -->
-          <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-4 border border-indigo-800/60 space-y-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">App Architecture &amp; Design</span>
-            <h4 class="font-display font-extrabold text-sm">Designed &amp; Developed by Ajay Yadav</h4>
-            <p class="text-[11px] text-indigo-200">Dedicated to Shri Balaji College, Pacheri Bari • Batch 2018–2021</p>
-          </div>
-        </div>
-      `;
-    }
-
-    // ========================================================
-    // 4. MODALS (Student Detail + Photo Upload, UPI Pay, QR Pass)
-    // ========================================================
-    function openStudentModal(studentId) {
-      const st = state.students.find(x => x.id === studentId);
-      if (!st) return;
-      const due = Math.max(0, st.feeTotal - st.feePaid);
-      const backdrop = document.getElementById('sheetBackdrop');
-      const card = document.getElementById('sheetCard');
-
-      card.innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-1.5">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${st.batch==='Math' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">
-              ${st.batch === 'Math' ? '📐 MATH BATCH' : '🧬 BIO BATCH'}
-            </span>
-            ${st.badge ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">${st.badge}</span>` : ''}
-          </div>
-          <button onclick="closeModal()" class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
-        </div>
-
-        <!-- Photo + Real Upload + Preset Avatars -->
-        <div class="flex items-center gap-3.5 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div class="relative shrink-0">
-            <img src="${st.photo}" onerror="this.src='https://placehold.co/120x120/4F46E5/FFFFFF?text=${encodeURIComponent(st.name.slice(0,2))}'" class="w-20 h-20 rounded-2xl object-cover border-2 border-indigo-500 shadow" alt="${st.name}" />
-            <label class="cursor-pointer absolute -bottom-1.5 -right-1.5 px-2 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold shadow flex items-center gap-1">
-              <i data-lucide="camera" class="w-3 h-3"></i> Photo
-              <input type="file" accept="image/*" class="hidden" onchange="uploadStudentPhoto(${st.id}, this)" />
-            </label>
-          </div>
-          <div class="min-w-0">
-            <h3 class="font-display font-extrabold text-base text-slate-900 dark:text-white leading-tight">${st.name}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${st.profession}</p>
-            <p class="text-[11px] font-semibold text-indigo-600 dark:text-amber-400 mt-1">Roll: ${st.rollNo} • 📍 ${st.city}</p>
-          </div>
-        </div>
-
-        <!-- Quick Preset Avatar Selector -->
-        <div class="my-2.5">
-          <span class="text-[10px] font-bold text-slate-400 block mb-1.5">Or tap a quick avatar:</span>
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            ${presetAvatars.map(url => `
-              <img onclick="applyPresetAvatar(${st.id}, '${url}')" src="${url}" class="cursor-pointer w-8 h-8 rounded-xl object-cover border border-slate-200 hover:border-indigo-600 shrink-0" alt="Avatar" />
-            `).join('')}
-          </div>
-        </div>
-
-        <p class="text-[11px] italic text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-2.5 rounded-xl mb-3">
-          "${st.bio}"
-        </p>
-
-        <!-- Exact Payment & Privacy Status -->
-        <div class="rounded-2xl p-3 border ${due === 0 ? 'bg-emerald-50/70 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800' : 'bg-amber-50/70 border-amber-200 dark:bg-amber-950/30 dark:border-amber-800'} space-y-2 text-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-700 dark:text-slate-200">Contribution Breakdown</span>
-            <span class="font-extrabold ${due === 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
-              ${due === 0 ? '✅ FULL PAID' : `⏳ DUE: ₹${due}`}
-            </span>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-white dark:bg-slate-900 p-2 rounded-xl">
-              <span class="text-[9px] text-slate-400 block">Total Fee</span>
-              <strong class="font-display dark:text-white">₹${st.feeTotal}</strong>
-            </div>
-            <div class="bg-white dark:bg-slate-900 p-2 rounded-xl">
-              <span class="text-[9px] text-emerald-600 block">Paid</span>
-              <strong class="font-display text-emerald-600">₹${st.feePaid}</strong>
-            </div>
-            <div class="bg-white dark:bg-slate-900 p-2 rounded-xl">
-              <span class="text-[9px] text-rose-500 block">Balance</span>
-              <strong class="font-display text-rose-500">₹${due}</strong>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
-            <span>Menu: <strong class="text-emerald-700 dark:text-emerald-400">🥗 Pure Veg</strong></span>
-            <span>Phone: <strong>${state.isAdmin ? (st.phone || st.phoneMasked || 'Not added') : ((st.phoneMasked || 'Hidden') + ' (Private)')}</strong></span>
-          </div>
-        </div>
-
-        <!-- Admin Quick Payment Controls -->
-        ${state.isAdmin ? `
-          <div class="mt-3 p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 space-y-1.5">
-            <span class="text-[10px] font-extrabold uppercase text-indigo-800 dark:text-amber-300 block">Organizer Payment Update</span>
-            <div class="flex gap-1.5">
-              <button onclick="setStudentPaidAmount(${st.id}, 1500)" class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">₹1,500 Full</button>
-              <button onclick="setStudentPaidAmount(${st.id}, 1000)" class="flex-1 py-1.5 rounded-lg bg-amber-500 text-indigo-950 text-[11px] font-bold">₹1,000 Part</button>
-              <button onclick="setStudentPaidAmount(${st.id}, 0)" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">₹0</button>
-            </div>
-            <button onclick="openStudentForm(${st.id})" class="w-full py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">✏️ Edit All Details</button>
-            <button onclick="deleteStudent(${st.id})" class="w-full py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold">🗑 Delete This Student</button>
-          </div>
-        ` : ''}
-
-        <button onclick="switchTab('chat'); closeModal();" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5">
-          <i data-lucide="message-circle" class="w-4 h-4"></i> Message in Safe Batch Chat
-        </button>
-      `;
-
-      backdrop.classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function openUpiPayModal() {
-      const backdrop = document.getElementById('sheetBackdrop');
-      const card = document.getElementById('sheetCard');
-      card.innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-display font-bold text-sm dark:text-white">Contribute to Reunion Fund</h3>
-          <button onclick="closeModal()" class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
-        </div>
-        <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-4 text-center space-y-2.5 border border-slate-200 dark:border-slate-700">
-          <svg class="w-28 h-28 mx-auto bg-white p-2 rounded-xl shadow-2xs" viewBox="0 0 100 100">
-            <rect width="100" height="100" fill="#fff"/>
-            <path d="M10,10 h25 v25 h-25 z M15,15 v15 h15 v-15 z M65,10 h25 v25 h-25 z M70,15 v15 h15 v-15 z M10,65 h25 v25 h-25 z M15,70 v15 h15 v-15 z M45,15 h10 v10 h-10 z M45,35 h15 v10 h-15 z M15,45 h20 v10 h-20 z M65,45 h20 v15 h-20 z M45,60 h10 v25 h-10 z M65,70 h25 v15 h-25 z" fill="#1E1B4B"/>
-          </svg>
-          <div class="flex items-center justify-center gap-2 text-xs">
-            <code class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono dark:text-slate-200">sbc1821reunion@okicici</code>
-            <button onclick="copyUpiAddress()" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold">Copy</button>
-          </div>
-          <div class="text-left space-y-2 pt-1">
-            <label class="text-[11px] font-bold text-slate-500 block">Record Payment (Instant Demo Update):</label>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="upiStudentSel" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs dark:text-white">
-                ${state.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
-              </select>
-              <input id="upiAmountInp" type="number" value="1500" min="500" max="1500" step="500" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold dark:text-white" />
-            </div>
-          </div>
-        </div>
-        <button onclick="confirmUpiContribution()" class="mt-3 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
-          Confirm Payment &amp; Update Total Fund
-        </button>
-      `;
-      backdrop.classList.remove('hidden');
-    }
-
-    function confirmUpiContribution() {
-      const id = Number(document.getElementById('upiStudentSel').value);
-      const amt = Number(document.getElementById('upiAmountInp').value);
-      const st = state.students.find(x => x.id === id);
-      if (st) {
-        st.feePaid = Math.min(st.feeTotal, Math.max(0, amt));
-        st.txnRef = `UPI-${Math.floor(10000000 + Math.random() * 90000000)}`;
-        persistState();
-      }
-      closeModal();
-      renderCurrentTab();
-      broadcastPush('💰 Contribution Updated!', `${st ? st.name : 'Student'} contributed ₹${amt.toLocaleString('en-IN')}!`);
-    }
-
-    function openQrPassModal() {
-      const backdrop = document.getElementById('sheetBackdrop');
-      const card = document.getElementById('sheetCard');
-      const me = state.students[0];
-      card.innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-display font-bold text-sm dark:text-white">Official Reunion Entry Pass</h3>
-          <button onclick="closeModal()" class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
-        </div>
-        <div class="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-4 text-center space-y-3">
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-indigo-950 text-[10px] font-extrabold uppercase">
-            Shri Balaji College, Pacheri Bari • 2018–21
-          </span>
-          <div class="flex items-center justify-center gap-3">
-            <img src="${me.photo}" class="w-12 h-12 rounded-2xl object-cover border-2 border-amber-400" alt="${me.name}" />
-            <div class="text-left">
-              <h4 class="font-display font-extrabold text-sm">${me.name}</h4>
-              <p class="text-[11px] text-emerald-300 font-bold">🥗 100% Pure Veg • +${state.currentUser.guests} Guest</p>
-            </div>
-          </div>
-          <div class="bg-white p-3 rounded-2xl w-32 h-32 mx-auto flex items-center justify-center">
-            <svg class="w-full h-full" viewBox="0 0 100 100">
-              <path d="M10,10 h25 v25 h-25 z M15,15 v15 h15 v-15 z M65,10 h25 v25 h-25 z M70,15 v15 h15 v-15 z M10,65 h25 v25 h-25 z M15,70 v15 h15 v-15 z M42,12 h12 v18 h-12 z M42,40 h18 v18 h-18 z M12,42 h20 v12 h-20 z M68,45 h20 v15 h-20 z M45,68 h12 v20 h-12 z M68,68 h20 v20 h-20 z" fill="#1E1B4B"/>
-            </svg>
-          </div>
-          <p class="text-[10px] text-indigo-200">Pass ID: #SBC1821-${me.rollNo} • App by Ajay Yadav</p>
-        </div>
-      `;
-      backdrop.classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('sheetBackdrop').classList.add('hidden');
-    }
-
-    function copyUpiAddress() {
-      const el = document.createElement('input');
-      el.value = 'sbc1821reunion@okicici';
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-      showToast('UPI ID copied!');
-    }
-
-    // Boot Application
-    window.onload = function () {
-      try { state.darkMode = localStorage.getItem('sbc_dark_v1') === '1'; } catch (e) {}
-      applyDarkMode();
-      try { if (sessionStorage.getItem('sbc_admin_ok') === '1') state.isAdmin = true; } catch (e) {}
-      switchTab('home');
-      if (state.isAdmin) setAdmin(true, true);
-      lucide.createIcons();
-      if (window.cloudReady) { if (window.cloud) startCloud(); else loadStudentsFile(); }
-      else window.addEventListener('cloud-ready', function () { if (window.cloud) startCloud(); else loadStudentsFile(); });
+      cb(png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', q));
     };
-  </script>
+    img.onerror = () => toast('Photo padh nahi paaye');
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+// ============ EXPENSES & SETTINGS (admin) ============
+function openExpenseForm(i) {
+  if (!state.isAdmin) return;
+  const ex = i >= 0 ? state.expenses[i] : { title: '', amount: '', status: 'Planned' };
+  openSheet(sheetHead(i >= 0 ? 'Edit expense' : 'Add expense') + fld('xfTitle', 'Title', ex.title) + fld('xfAmt', 'Amount ₹', ex.amount, 'number') +
+    sel('xfStatus', 'Status', ex.status, [['Paid', 'Paid'], ['Booked', 'Booked'], ['Planned', 'Planned']]) +
+    `<button class="btn full" style="margin-top:14px" onclick="saveExpense(${i})">Save</button>` +
+    (i >= 0 ? `<button class="btn danger full" style="margin-top:8px" onclick="deleteExpense(${i})">Delete expense</button>` : ''));
+}
+function saveExpense(i) {
+  const title = clean(gv('xfTitle'), 120); if (!title) { toast('Title likhein'); return; }
+  const ex = { title, amount: Math.max(0, Number(gv('xfAmt')) || 0), status: gv('xfStatus') };
+  if (i >= 0) state.expenses[i] = ex; else state.expenses.push(ex);
+  persistState(); closeModal(); render(); toast('Expense save ho gaya');
+}
+function deleteExpense(i) { if (!confirm('Ye expense delete karna hai?')) return; state.expenses.splice(i, 1); persistState(); closeModal(); render(); }
+
+function openSettingsForm() {
+  if (!state.isAdmin) return;
+  const ag = state.agenda.map(a => a.time + ' | ' + a.text).join('\n');
+  openSheet(sheetHead('Event settings') +
+    `<label class="fl">Party date &amp; time</label>
+     <input id="stDate" class="inp" type="datetime-local" value="${h(state.eventDate)}" onchange="$('stTbd').checked=!this.value" />
+     <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px"><input id="stTbd" type="checkbox" ${state.eventDate ? '' : 'checked'} onchange="if(this.checked)$('stDate').value=''" /> Date abhi fix nahi hai (TBD)</label>
+     <p class="xs mute" style="margin:6px 0 0">Date chunte hi TBD hat jayega. Khali chhodne par app mein “Date to be announced” dikhega.</p>` +
+    sel('stStatus', 'Event status', state.eventStatus, [['TENTATIVE', 'Tentative'], ['CONFIRMED', 'Confirmed']]) +
+    fld('stTarget', 'Target fund ₹', state.targetFund, 'number') + fld('stFee', 'Per head fee ₹', state.perHeadFee, 'number') +
+    fld('stBase', 'Pehle se jama (offline) ₹', state.baseHistoricalFund, 'number') +
+    `<label class="fl">Schedule (har line: samay | kaam)</label><textarea id="stAgenda" rows="5" class="inp">${h(ag)}</textarea>` +
+    `<button class="btn full" style="margin-top:14px" onclick="saveSettings()">Save</button>
+     <button class="btn ghost full" style="margin-top:8px" onclick="openPaymentSettings()">UPI &amp; QR setup</button>`);
+}
+function saveSettings() {
+  const d = gv('stDate'); state.eventDate = d || '';
+  state.eventStatus = gv('stStatus') === 'CONFIRMED' ? 'CONFIRMED' : 'TENTATIVE';
+  state.targetFund = Math.max(1, Number(gv('stTarget')) || state.targetFund);
+  state.perHeadFee = Math.max(0, Number(gv('stFee')) || 0);
+  state.baseHistoricalFund = Math.max(0, Number(gv('stBase')) || 0);
+  const lines = gv('stAgenda').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const k = l.indexOf('|'); return k < 0 ? { time: '', text: clean(l) } : { time: clean(l.slice(0, k)), text: clean(l.slice(k + 1)) };
+  });
+  if (lines.length) state.agenda = lines;
+  persistState(); closeModal(); paintShell(); render(); toast('Settings save ho gayi');
+}
+function toggleEventStatus() {
+  state.eventStatus = state.eventStatus === 'TENTATIVE' ? 'CONFIRMED' : 'TENTATIVE';
+  persistState(); paintShell(); render(); toast('Status: ' + state.eventStatus);
+}
+
+// ============ UPI & QR ============
+function qrMarkup(text) {
+  if (window.qrcode) {
+    try {
+      const q = qrcode(0, 'M'); q.addData(text); q.make();
+      const n = q.getModuleCount(); let d = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + 2},${r + 2}h1v1h-1z`;
+      return `<svg viewBox="0 0 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+    } catch (e) {}
+  }
+  return `<img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(text)}" />`;
+}
+function upiLink(amount) {
+  let u = 'upi://pay?pa=' + encodeURIComponent(state.upiId) + '&pn=' + encodeURIComponent(state.upiName || 'Reunion Fund') + '&cu=INR&tn=' + encodeURIComponent('SBC Reunion 2018-21');
+  if (amount > 0) u += '&am=' + amount;
+  return u;
+}
+function openPaymentSettings() {
+  if (!state.isAdmin) return;
+  openSheet(sheetHead('UPI &amp; QR setup') +
+    fld('upId', 'UPI ID (jaise name@okhdfcbank)', state.upiId) + fld('upName', 'Receiver name', state.upiName) +
+    `<label class="fl">Apna QR image (optional)</label>
+     <p class="xs mute" style="margin:0 0 8px">UPI ID daalne par QR apne aap ban jata hai. Agar apne bank/PhonePe ka QR dikhana ho to yahan upload karein.</p>
+     ${state.upiQr ? `<div class="qrbox" style="width:140px;height:140px;margin:0 0 10px"><img src="${h(state.upiQr)}" alt="QR"></div>` : ''}
+     <label class="btn ghost s">${ic('camera', 15)} ${state.upiQr ? 'QR badlein' : 'QR upload karein'}<input type="file" accept="image/*" class="hidden" onchange="uploadUpiQr(this)" /></label>
+     ${state.upiQr ? `<button class="btn danger s" style="margin-left:8px" onclick="removeUpiQr()">Hatayein</button>` : ''}
+     <button class="btn full" style="margin-top:16px" onclick="savePaymentSettings()">Save</button>`);
+}
+function savePaymentSettings() {
+  const id = clean(gv('upId'), 80).replace(/\s/g, '');
+  if (id && !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(id)) { toast('UPI ID sahi format mein daalein'); return; }
+  state.upiId = id; state.upiName = clean(gv('upName'), 60) || 'Reunion Fund';
+  persistState(); closeModal(); render(); toast('Payment settings save ho gayi');
+}
+function uploadUpiQr(input) {
+  const f = input.files && input.files[0]; if (!f || !state.isAdmin) return;
+  resizeImage(f, 520, false, 1, data => {
+    state.upiQr = data;
+    if (window.cloud) cloud.setPhoto('upiqr', data).catch(() => toast('QR cloud par save nahi hui'));
+    localSave(); openPaymentSettings(); toast('QR upload ho gaya');
+  }, true);
+}
+function removeUpiQr() {
+  state.upiQr = ''; if (window.cloud) cloud.delPhoto('upiqr').catch(() => {});
+  localSave(); openPaymentSettings();
+}
+function openPayModal() {
+  const me = meStudent();
+  const due = me ? Math.max(0, me.feeTotal - me.feePaid) : state.perHeadFee;
+  const hasPay = !!(state.upiId || state.upiQr);
+  let body;
+  if (!hasPay) {
+    body = `<p class="sm mute" style="margin:6px 0 14px">Organizer ne abhi UPI/QR set nahi kiya hai. Thodi der baad dobara dekhein.</p>` +
+      (state.isAdmin ? `<button class="btn full" onclick="openPaymentSettings()">UPI &amp; QR set karein</button>` : '');
+  } else {
+    body = `<div class="qrbox" id="payQr">${state.upiQr ? `<img src="${h(state.upiQr)}" alt="Payment QR">` : qrMarkup(upiLink(due))}</div>
+      <p class="sm" style="text-align:center;margin:10px 0 2px;font-weight:600">${h(state.upiName)}</p>
+      ${state.upiId ? `<div class="row" style="margin:8px 0"><code style="font-size:13px">${h(state.upiId)}</code><button class="btn ghost s" onclick="copyUpi()">Copy</button></div>
+      ${due > 0 ? `<a class="btn full" href="${h(upiLink(due))}">UPI app mein ${inr(due)} bharein</a>` : ''}` : ''}
+      <p class="xs mute" style="margin:12px 0 0">Payment ke baad organizer ko screenshot bhejein. Organizer ledger mein aapki entry update karega.</p>`;
+  }
+  const adminBlock = state.isAdmin ? `<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:12px"><div class="lbl">Record a payment (admin)</div>
+    <div class="grid2" style="margin-top:8px"><select id="rpStu" class="inp">${state.students.map(s => `<option value="${s.id}">${h(s.name)}</option>`).join('')}</select>
+    <input id="rpAmt" class="inp" type="number" value="${state.perHeadFee}" /></div>
+    <button class="btn full" style="margin-top:8px" onclick="recordPayment()">Save payment</button></div>` : '';
+  openSheet(sheetHead('Reunion fund') + body + adminBlock);
+}
+function recordPayment() {
+  if (!state.isAdmin) return;
+  const st = state.students.find(x => x.id === Number(gv('rpStu'))); if (!st) return;
+  st.feePaid = Math.max(0, Math.min(st.feeTotal, Number(gv('rpAmt')) || 0)); st.txnRef = 'Admin entry';
+  try { localStorage.setItem(DIRTY_KEY, '1'); } catch (e) {}
+  persistState(); closeModal(); render(); toast(st.name + ': ' + inr(st.feePaid) + ' record ho gaya');
+}
+function copyUpi() {
+  const done = () => toast('UPI ID copy ho gayi');
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(state.upiId).then(done).catch(done); return; }
+  const el = document.createElement('input'); el.value = state.upiId; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el); done();
+}
+
+// ============ ENTRY PASS ============
+function openPassModal() {
+  const me = meStudent();
+  if (!me) { chooseIdentity(true); return; }
+  const payload = 'SBC1821|' + me.id + '|' + me.rollNo + '|' + me.name;
+  const due = Math.max(0, me.feeTotal - me.feePaid);
+  openSheet(sheetHead('Entry pass') + `
+    <div class="card" style="text-align:center;margin:8px 0 0">
+      <div class="lbl">Shri Balaji College · Batch 2018–21</div>
+      <img class="av" style="width:64px;height:64px;margin:12px auto 6px;display:block" src="${h(me.photo)}" onerror="${avatarFallback(me.name)}" alt="">
+      <div style="font-weight:700;font-size:16px">${h(me.name)}</div>
+      <div class="sm mute">${h(me.rollNo)} · ${me.batch === 'Math' ? 'Math' : 'Bio'} · +${me.guests} guest</div>
+      <div class="qrbox" style="margin-top:14px">${qrMarkup(payload)}</div>
+      <div style="margin-top:12px"><span class="pill ${due === 0 ? 'ok' : 'warn'}">${due === 0 ? 'Fee paid' : 'Due ' + inr(due)}</span></div>
+    </div>`);
+}
+
+// ============ STUDENT MODAL ============
+function openStudentModal(id) {
+  const st = state.students.find(x => x.id === id); if (!st) return;
+  const due = Math.max(0, st.feeTotal - st.feePaid);
+  const canPhoto = state.isAdmin || id === state.currentUser.id;
+  openSheet(sheetHead(h(st.name)) + `
+    <div class="row" style="justify-content:flex-start;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+      <div style="position:relative">
+        <img class="av" style="width:76px;height:76px" src="${h(st.photo)}" onerror="${avatarFallback(st.name)}" alt="">
+        ${canPhoto ? `<label class="btn s" style="position:absolute;right:-8px;bottom:-8px;padding:5px 8px">${ic('camera', 14)}<input type="file" accept="image/*" class="hidden" onchange="uploadStudentPhoto(${st.id},this)" /></label>` : ''}
+      </div>
+      <div style="min-width:0"><div class="sm mute">${h(st.profession)}</div>
+        <div class="sm" style="margin-top:4px;font-weight:600">${h(st.rollNo)} · ${h(st.city)}</div>
+        <div style="margin-top:6px"><span class="pill">${st.batch === 'Math' ? 'Math' : 'Bio'}</span> ${st.badge ? `<span class="pill bad">${h(st.badge)}</span>` : ''}</div></div>
+    </div>
+    <p class="sm mute" style="margin:12px 0">“${h(st.bio)}”</p>
+    <div class="grid3">
+      <div class="cell"><span class="xs mute">Fee</span><b style="font-size:17px">${inr(st.feeTotal)}</b></div>
+      <div class="cell"><span class="xs mute">Paid</span><b style="font-size:17px;color:var(--ok)">${inr(st.feePaid)}</b></div>
+      <div class="cell"><span class="xs mute">Due</span><b style="font-size:17px;color:${due ? 'var(--acc)' : 'inherit'}">${inr(due)}</b></div>
+    </div>
+    <div class="row xs mute" style="margin-top:12px"><span>Menu: Pure Veg</span><span>Phone: ${h(state.isAdmin ? (st.phone || st.phoneMasked || 'Not added') : ((st.phoneMasked || 'Hidden') + ' (private)'))}</span></div>
+    ${state.isAdmin ? `<div class="xs mute" style="margin-top:6px">Email: ${h(state.emails[st.id] || 'not given yet')}</div>
+    <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">
+      <div class="lbl">Organizer</div>
+      <div class="grid3" style="margin-top:8px">
+        <button class="btn s" onclick="setStudentPaid(${st.id},${st.feeTotal})">Full</button>
+        <button class="btn ghost s" onclick="setStudentPaid(${st.id},${Math.round(st.feeTotal / 2)})">Half</button>
+        <button class="btn ghost s" onclick="setStudentPaid(${st.id},0)">₹0</button>
+      </div>
+      <button class="btn ghost full" style="margin-top:8px" onclick="openStudentForm(${st.id})">Edit all details</button>
+      <button class="btn danger full" style="margin-top:8px" onclick="deleteStudent(${st.id})">Delete student</button></div>` : ''}`);
+}
+
+// ============ FUNDS ============
+function fundSummary() {
+  const listed = state.students.reduce((a, s) => a + Number(s.feePaid || 0), 0);
+  const total = Number(state.baseHistoricalFund || 0) + listed;
+  return { total, need: Math.max(0, state.targetFund - total), pct: Math.min(100, Math.round(total / state.targetFund * 100)) };
+}
+
+// ============ CLOUD SYNC ============
+let cloudPhotos = {}; const cloudLoaded = { meta: false, students: false };
+function pushCloud() {
+  if (!window.cloud || !cloudLoaded.meta || !cloudLoaded.students) return;
+  cloud.setMeta(J({
+    eventStatus: state.eventStatus, perHeadFee: state.perHeadFee, targetFund: state.targetFund, baseHistoricalFund: state.baseHistoricalFund,
+    expenses: state.expenses, notices: state.notices, eventDate: state.eventDate, agenda: state.agenda, upiId: state.upiId, upiName: state.upiName,
+    polls: state.polls.map(p => Object.assign({}, p, { options: p.options.map(o => ({ id: o.id, label: o.label, votes: o.votes })) }))
+  })).catch(() => toast('Cloud sync fail (internet check karein)'));
+  if (state.isAdmin || window._studentsTouched) {
+    window._studentsTouched = false;
+    cloud.setStudents(J(state.students.map(s => { const c = Object.assign({}, s); delete c.phone; if (typeof c.photo === 'string' && c.photo.indexOf('data:') === 0) c.photo = ''; return c; })))
+      .catch(() => toast('Students cloud par save nahi hue'));
+  }
+}
+function applyCloudPhotos() {
+  state.students.forEach(s => { if (cloudPhotos[s.id]) s.photo = cloudPhotos[s.id]; });
+  state.upiQr = cloudPhotos.upiqr || '';
+}
+function refreshUi() {
+  if (!$('sheetBackdrop').classList.contains('hidden')) return;
+  const vals = {}; document.querySelectorAll('#screen input[id],#screen textarea[id]').forEach(e => { vals[e.id] = e.value; });
+  const act = document.activeElement && document.activeElement.id;
+  paintShell(); render();
+  Object.keys(vals).forEach(id => { const e = $(id); if (e && vals[id]) e.value = vals[id]; });
+  if (act) { const a = $(act); if (a && a.focus) a.focus(); }
+}
+function startEmails() {
+  if (!window.cloud || window._emailsOn) return; window._emailsOn = true;
+  cloud.onEmails(m => { state.emails = m; });
+}
+function startCloud() {
+  cloud.onMeta(m => {
+    let mv = {}; try { mv = JSON.parse(localStorage.getItem(VOTE_KEY) || '{}'); } catch (e) {}
+    if (m) {
+      ['eventStatus', 'perHeadFee', 'targetFund', 'baseHistoricalFund', 'expenses', 'notices', 'eventDate', 'agenda', 'upiId', 'upiName'].forEach(k => { if (m[k] !== undefined) state[k] = m[k]; });
+      state.notices.forEach(n => { n.comments = n.comments || []; });
+      if (m.polls) state.polls = m.polls.map(p => Object.assign({}, p, { options: p.options.map(o => Object.assign({}, o, { voted: mv[p.id] === o.id })) }));
+      localSave();
+    }
+    cloudLoaded.meta = true; paintShell(); refreshUi();
+  });
+  cloud.onStudents(list => {
+    if (list && list.length) {
+      const ph = {}; state.students.forEach(s => { if (s.phone) ph[s.id] = s.phone; });
+      state.students = list.map((s, i) => { const n = normalizeStudent(s, i); if (ph[n.id]) n.phone = ph[n.id]; return n; });
+      applyCloudPhotos(); localSave();
+    } else state.students = state.students.filter(s => s.id === 1);
+    cloudLoaded.students = true; chooseIdentity(); refreshUi();
+  });
+  cloud.onPhotos(map => { cloudPhotos = map; applyCloudPhotos(); localSave(); refreshUi(); });
+  cloud.onChat(arr => {
+    state.posts = arr.map(m => ({ id: m.id, sender: clean(m.sender) || 'Student', senderId: m.senderId || 0, batch: m.batch === 'Bio' ? 'Bio' : 'Math', text: clean(m.text, 500), ts: m.ts || Date.now() }));
+    refreshUi();
+  });
+  if (state.isAdmin) startEmails();
+}
+async function loadStudentsFile() {
+  try {
+    if (localStorage.getItem(DIRTY_KEY) === '1') return;
+    const res = await fetch('students.json?v=' + Date.now(), { cache: 'no-store' }); if (!res.ok) return;
+    const arr = await res.json();
+    if (Array.isArray(arr) && arr.length) { state.students = arr.map(normalizeStudent); localSave(); }
+  } catch (e) {}
+}
+function resetAllData() {
+  if (!state.isAdmin) return; if (!confirm('Is phone ka saara local data reset karna hai?')) return;
+  localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(DIRTY_KEY);
+  Object.assign(state, J(initialData)); render(); toast('Local data reset ho gaya');
+}
+function shareInvite() {
+  const msg = encodeURIComponent(`*Shri Balaji College, Pacheri Bari — Batch 2018–21 Reunion*\nDate: ${fmtDate()} (${state.eventStatus})\n100% pure veg menu · Notices · Live polls\n\nRSVP karein aur apni photo update karein.\n_App by Ajay Yadav_`);
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+
+// ============ RENDER ============
+function render() {
+  const root = $('screen');
+  const fn = { home: rHome, students: rStudents, notices: rNotices, funds: rFunds, event: rEvent }[state.activeTab];
+  root.innerHTML = `<div class="fade">${fn()}</div>`;
+  if (state.activeTab === 'students') { const e = $('stuSearch'); if (e && window._focusSearch) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); window._focusSearch = false; } }
+}
+
+function rHome() {
+  const f = fundSummary(), me = meStudent(), cu = state.currentUser;
+  let cd = '';
+  if (state.eventDate) {
+    const diff = Math.max(0, new Date(state.eventDate) - new Date());
+    const d = Math.floor(diff / 864e5), hr = Math.floor(diff / 36e5 % 24), mn = Math.floor(diff / 6e4 % 60);
+    cd = `<div class="grid3" style="margin-top:14px"><div class="cell"><b>${d}</b><span class="xs mute">Days</span></div><div class="cell"><b>${hr}</b><span class="xs mute">Hours</span></div><div class="cell"><b>${mn}</b><span class="xs mute">Mins</span></div></div>`;
+  } else cd = `<p class="sm mute" style="margin:10px 0 0">Date abhi fix nahi hui. Poll mein vote karein — organizer jaldi announce karenge.</p>`;
+  const rs = cu.rsvp;
+  const latest = state.notices[0];
+  return `
+  <div class="card">
+    <div class="row"><span class="lbl">Reunion date</span><span class="pill ${state.eventStatus === 'CONFIRMED' ? 'ok' : 'warn'}">${state.eventStatus === 'CONFIRMED' ? 'Confirmed' : 'Tentative'}</span></div>
+    <div class="big" style="margin-top:8px;font-size:${state.eventDate ? 20 : 24}px">${h(fmtDate())}</div>
+    ${cd}
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)" onclick="switchTab('funds')">
+      <div class="row sm"><span><b>${inr(f.total)}</b> <span class="mute">of ${inr(state.targetFund)}</span></span><span class="mute">${f.pct}%</span></div>
+      <div class="bar" style="margin-top:8px"><i style="width:${f.pct}%"></i></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row"><h2 class="h2">Your RSVP</h2><span class="pill ok">Pure veg</span></div>
+    ${!me ? `<p class="sm mute" style="margin:6px 0 10px">Pehle apna naam chunein.</p><button class="btn full" onclick="chooseIdentity(true)">Naam chunein</button>` : `
+    <p class="sm mute" style="margin:4px 0 12px">${h(cu.name)}</p>
+    <div class="seg"><button class="${rs === 'going' ? 'on' : ''}" onclick="updateRsvp('going')">Aa raha hun</button><button class="${rs === 'maybe' ? 'on' : ''}" onclick="updateRsvp('maybe')">Shayad</button><button class="${rs === 'no' ? 'on' : ''}" onclick="updateRsvp('no')">Nahi</button></div>
+    <div class="row sm" style="margin-top:14px"><span class="mute">Extra guests</span>
+      <span class="row" style="gap:12px"><button class="ib" onclick="adjustGuests(-1)">−</button><b style="min-width:20px;text-align:center">${cu.guests || 0}</b><button class="ib" onclick="adjustGuests(1)">+</button></span></div>`}
+  </div>
+
+  <div class="card">
+    <div class="row"><h2 class="h2">Live polls</h2>${state.isAdmin ? `<button class="btn s" onclick="openPollForm()">+ New</button>` : ''}</div>
+    ${state.polls.length ? state.polls.map(p => {
+      const tot = p.options.reduce((s, o) => s + o.votes, 0);
+      return `<div class="li"><div class="row" style="align-items:flex-start"><div class="sm" style="font-weight:600">${h(state.lang === 'hi' ? (p.questionHi || p.question) : p.question)}</div>${state.isAdmin ? `<button class="linkbtn" onclick="openPollForm('${p.id}')">Edit</button>` : ''}</div>
+      ${p.options.map(o => { const pc = tot ? Math.round(o.votes / tot * 100) : 0; return `<button class="opt ${o.voted ? 'on' : ''}" onclick="votePoll('${p.id}','${o.id}')"><i style="width:${pc}%"></i><span class="row"><span>${o.voted ? '✓ ' : ''}${h(o.label)}</span><b>${pc}% <span class="xs mute" style="font-weight:400">(${o.votes})</span></b></span></button>`; }).join('')}</div>`;
+    }).join('') : '<p class="sm mute">Abhi koi poll nahi hai.</p>'}
+  </div>
+
+  ${latest ? `<div class="card" onclick="state.noticeView='official';switchTab('notices')">
+    <div class="row"><span class="tag">Latest notice</span><span class="mute">${ic('chev', 16)}</span></div>
+    <div style="font-weight:700;margin-top:6px">${h(state.lang === 'hi' ? latest.titleHi : latest.title)}</div>
+    <div class="sm mute" style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${h(state.lang === 'hi' ? latest.bodyHi : latest.body)}</div></div>` : ''}
+
+  <button class="btn ghost full" onclick="shareInvite()">Share invite on WhatsApp</button>
+  <p class="xs mute" style="text-align:center;margin:16px 0 0">Designed &amp; developed by <b style="color:var(--ink)">Ajay Yadav</b></p>`;
+}
+
+function rStudents() {
+  const m = state.students.filter(s => s.batch === 'Math').length, b = state.students.filter(s => s.batch === 'Bio').length;
+  const q = state.studentSearch.toLowerCase();
+  const list = state.students.filter(s => (state.studentStream === 'all' || s.batch === state.studentStream) &&
+    (s.name.toLowerCase().includes(q) || s.city.toLowerCase().includes(q) || s.profession.toLowerCase().includes(q)));
+  const sf = k => `onclick="state.studentStream='${k}';render()"`;
+  return `
+  <div class="row" style="margin-bottom:12px"><h2 class="h2">Batch directory</h2><span class="pill">${list.length} shown</span></div>
+  ${state.isAdmin ? `<button class="btn full" style="margin-bottom:12px" onclick="openStudentForm(null)">+ Add student</button>` : ''}
+  <input id="stuSearch" class="inp" placeholder="Search name, city or profession" value="${h(state.studentSearch)}" oninput="state.studentSearch=this.value;window._focusSearch=true;render()" />
+  <div class="seg" style="margin:12px 0">
+    <button class="${state.studentStream === 'all' ? 'on' : ''}" ${sf('all')}>All ${state.students.length}</button>
+    <button class="${state.studentStream === 'Math' ? 'on' : ''}" ${sf('Math')}>Math ${m}</button>
+    <button class="${state.studentStream === 'Bio' ? 'on' : ''}" ${sf('Bio')}>Bio ${b}</button></div>
+  <div class="card" style="padding:4px 14px">
+  ${list.length ? list.map(s => {
+    const due = Math.max(0, s.feeTotal - s.feePaid);
+    const pay = due === 0 ? '<span class="pill ok">Paid</span>' : s.feePaid > 0 ? `<span class="pill warn">${inr(s.feePaid)} / ${inr(s.feeTotal)}</span>` : `<span class="pill bad">Due ${inr(due)}</span>`;
+    return `<div class="row li" style="cursor:pointer;padding:12px 0" onclick="openStudentModal(${s.id})">
+      <div class="row" style="gap:12px;min-width:0"><img class="av" src="${h(s.photo)}" onerror="${avatarFallback(s.name)}" alt="">
+        <div style="min-width:0"><div style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h(s.name)}</div>
+        <div class="xs mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.batch === 'Math' ? 'Math' : 'Bio'} · ${h(s.profession)}</div>
+        <div class="xs mute" style="margin-top:3px">${h(s.city)} · ${s.rsvp === 'going' ? 'Going' : s.rsvp === 'no' ? 'Not coming' : 'Maybe'}</div></div></div>
+      ${pay}</div>`;
+  }).join('') : '<p class="sm mute" style="padding:14px 0">Koi student nahi mila.</p>'}
+  </div>`;
+}
+
+function rNotices() {
+  const v = state.noticeView;
+  const seg = `<div class="seg" style="margin-bottom:14px"><button class="${v === 'official' ? 'on' : ''}" onclick="state.noticeView='official';render()">Official (${state.notices.length})</button><button class="${v === 'voices' ? 'on' : ''}" onclick="state.noticeView='voices';render()">Batch voices (${state.posts.length})</button></div>`;
+  if (v === 'official') {
+    return `<div class="row" style="margin-bottom:12px"><h2 class="h2">Notices</h2>${state.isAdmin ? `<button class="btn s" onclick="openNoticeForm()">+ New notice</button>` : ''}</div>${seg}
+    ${state.notices.length ? state.notices.map(n => {
+      const open = !!state.openComments[n.id];
+      return `<div class="card"><div class="row"><span class="tag">${h(n.tag)}</span><span class="xs mute">${h(n.time)}</span></div>
+        <div style="font-weight:700;font-size:15px;margin-top:8px;letter-spacing:-.01em">${h(state.lang === 'hi' ? n.titleHi : n.title)}</div>
+        <p class="sm" style="margin:6px 0 0;line-height:1.55;white-space:pre-line">${h(state.lang === 'hi' ? n.bodyHi : n.body)}</p>
+        <div class="row xs" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><span class="mute">By ${h(n.author)}</span>
+          <span>${state.isAdmin ? `<button class="linkbtn" onclick="openNoticeForm(${n.id})">Edit</button> &nbsp; ` : ''}<button class="linkbtn" onclick="state.openComments[${n.id}]=!state.openComments[${n.id}];render()">Comments (${n.comments.length})</button></span></div>
+        ${open ? `<div style="margin-top:10px">${n.comments.map(c => `<div class="li" style="padding:8px 0"><div class="row xs"><b>${h(c.author)} <span class="chip">${h(c.batch)}</span></b><span class="mute">${h(c.time)}${state.isAdmin ? ` <button class="linkbtn" style="color:var(--acc)" onclick="deleteComment(${n.id},${c.id})">✕</button>` : ''}</span></div><div class="sm" style="margin-top:3px">${h(c.text)}</div></div>`).join('')}
+          <div class="row" style="margin-top:10px;gap:8px"><input id="ci_${n.id}" class="inp" placeholder="Comment likhein" onkeydown="if(event.key==='Enter')addComment(${n.id})" /><button class="btn" onclick="addComment(${n.id})">Post</button></div></div>` : ''}
+      </div>`;
+    }).join('') : '<p class="sm mute">Abhi koi notice nahi hai.</p>'}`;
+  }
+  const me = meStudent();
+  return `<div class="row" style="margin-bottom:12px"><h2 class="h2">Notices</h2></div>${seg}
+  <div class="card"><div class="lbl">Share your thoughts with the batch</div>
+    ${me ? `<textarea id="postIn" class="inp" rows="3" maxlength="500" placeholder="Apne vichar, yaadein ya suggestion likhein…" style="margin-top:10px"></textarea>
+    <div class="row" style="margin-top:10px"><span class="xs mute">Posting as ${h(me.name)}</span><button class="btn" onclick="sendPost()">Post</button></div>`
+    : `<p class="sm mute" style="margin:8px 0 12px">Post karne ke liye naam chunein aur email dein.</p><button class="btn full" onclick="chooseIdentity(true)">Naam chunein</button>`}
+  </div>
+  ${state.posts.length ? state.posts.map(p => {
+    const st = state.students.find(x => x.id === p.senderId);
+    const mine = p.senderId === state.currentUser.id && p.senderId;
+    return `<div class="card"><div class="row" style="justify-content:flex-start;gap:10px">
+      <img class="av" style="width:36px;height:36px" src="${h(st ? st.photo : 'https://placehold.co/80x80/0a0a0a/FFFFFF?text=' + encodeURIComponent(p.sender.slice(0, 2)))}" onerror="${avatarFallback(p.sender)}" alt="">
+      <div style="min-width:0"><div style="font-weight:600;font-size:13px">${h(p.sender)} <span class="chip">${h(p.batch)}</span></div><div class="xs mute">${relTime(p.ts)}</div></div></div>
+      <p class="sm" style="margin:10px 0 0;line-height:1.55;white-space:pre-line">${h(p.text)}</p>
+      ${(state.isAdmin || mine) ? `<div style="margin-top:8px;text-align:right"><button class="linkbtn" style="color:var(--acc)" onclick="deletePost('${h(p.id)}')">Delete</button></div>` : ''}</div>`;
+  }).join('') : '<p class="sm mute">Abhi tak kisi ne kuch share nahi kiya. Pehle aap likhein.</p>'}`;
+}
+
+function rFunds() {
+  const f = fundSummary();
+  const list = state.students.filter(s => state.fundFilter === 'paid' ? s.feePaid >= s.feeTotal : state.fundFilter === 'partial' ? (s.feePaid > 0 && s.feePaid < s.feeTotal) : state.fundFilter === 'due' ? s.feePaid === 0 : true);
+  const spent = state.expenses.reduce((a, e) => a + Number(e.amount || 0), 0);
+  const ff = (k, l) => `<button class="${state.fundFilter === k ? 'on' : ''}" onclick="state.fundFilter='${k}';render()">${l}</button>`;
+  return `
+  <div class="card">
+    <div class="row"><span class="lbl">Reunion fund</span><span class="pill">${inr(state.perHeadFee)} / student</span></div>
+    <div class="big" style="margin-top:8px">${inr(f.total)}</div>
+    <div class="sm mute">of ${inr(state.targetFund)} · ${inr(f.need)} still needed</div>
+    <div class="bar" style="margin:12px 0 16px"><i style="width:${f.pct}%"></i></div>
+    <button class="btn acc full" onclick="openPayModal()">${ic('qr', 17)} Pay contribution via UPI</button>
+    ${state.isAdmin ? `<button class="btn ghost full" style="margin-top:8px" onclick="openPaymentSettings()">Set UPI ID &amp; QR</button>` : ''}
+  </div>
+  <div class="card">
+    <div class="row"><h2 class="h2" style="font-size:15px">Budget</h2><span class="sm mute">${inr(spent)} planned</span></div>
+    <div style="margin-top:8px">${state.expenses.map((e, i) => `<div class="row li" style="padding:10px 0;align-items:flex-start"><div style="min-width:0"><div class="sm">${h(e.title)}</div><div class="xs mute">${h(e.status || '')}</div></div>
+      <div style="text-align:right;flex-shrink:0"><b class="sm">${inr(e.amount)}</b>${state.isAdmin ? `<div><button class="linkbtn" onclick="openExpenseForm(${i})">Edit</button></div>` : ''}</div></div>`).join('')}</div>
+    ${state.isAdmin ? `<button class="btn ghost full s" style="margin-top:10px" onclick="openExpenseForm(-1)">+ Add expense</button>` : ''}
+  </div>
+  <div class="card">
+    <h2 class="h2" style="font-size:15px;margin-bottom:10px">Contribution ledger</h2>
+    <div class="seg" style="margin-bottom:6px">${ff('all', 'All')}${ff('paid', 'Paid')}${ff('partial', 'Partial')}${ff('due', 'Due')}</div>
+    ${list.length ? list.map(s => { const due = Math.max(0, s.feeTotal - s.feePaid);
+      return `<div class="row li" style="cursor:pointer;padding:10px 0" onclick="openStudentModal(${s.id})"><div class="row" style="gap:10px;min-width:0"><img class="av" style="width:34px;height:34px" src="${h(s.photo)}" onerror="${avatarFallback(s.name)}" alt="">
+      <div style="min-width:0"><div class="sm" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h(s.name)}</div><div class="xs mute">${s.batch} · ${h(s.rollNo)}</div></div></div>
+      <span class="pill ${due === 0 ? 'ok' : s.feePaid ? 'warn' : 'bad'}">${due === 0 ? inr(s.feePaid) + ' paid' : due === s.feeTotal ? 'Due ' + inr(due) : inr(s.feePaid) + ' · due ' + inr(due)}</span></div>`; }).join('') : '<p class="sm mute" style="padding-top:12px">Koi entry nahi.</p>'}
+  </div>`;
+}
+
+function rEvent() {
+  const going = state.students.filter(s => s.rsvp === 'going');
+  const guests = going.reduce((a, s) => a + (Number(s.guests) || 0), 0);
+  const maybe = state.students.filter(s => s.rsvp === 'maybe').length, no = state.students.filter(s => s.rsvp === 'no').length;
+  const me = meStudent();
+  return `
+  <h2 class="h2" style="margin-bottom:12px">Event</h2>
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="cell" style="text-align:left"><span class="lbl">Going</span><b>${going.length}</b></div>
+    <div class="cell" style="text-align:left"><span class="lbl">Veg plates</span><b>${going.length + guests}</b></div>
+    <div class="cell" style="text-align:left"><span class="lbl">Guests</span><b>+${guests}</b></div>
+    <div class="cell" style="text-align:left"><span class="lbl">Maybe / No</span><b>${maybe} / ${no}</b></div>
+  </div>
+  <div class="card">
+    <div class="row"><span class="lbl">Schedule</span><a class="linkbtn" href="https://maps.google.com/?q=Pacheri+Bari+Rajasthan" target="_blank" rel="noopener">${ic('pin', 13)} Maps</a></div>
+    <div style="font-weight:700;margin:8px 0 10px">${h(fmtDate())}</div>
+    ${state.agenda.map(a => `<div class="row li" style="padding:8px 0;align-items:flex-start;justify-content:flex-start;gap:12px"><b class="sm" style="width:74px;flex-shrink:0">${h(a.time)}</b><span class="sm">${h(a.text)}</span></div>`).join('')}
+  </div>
+  <div class="card">
+    <div class="lbl">You</div>
+    <div class="row" style="margin-top:8px"><div><div style="font-weight:600">${h(state.currentUser.name)}</div><div class="xs mute">${myEmail() ? h(myEmail()) : 'Email not added'}</div></div>
+      <button class="btn ghost s" onclick="switchIdentity()">${me ? 'Switch' : 'Choose name'}</button></div>
+    <button class="btn full" style="margin-top:12px" onclick="openPassModal()">${ic('qr', 17)} My entry pass</button>
+  </div>
+  ${state.isAdmin ? `<div class="card" style="border-color:var(--acc)"><div class="lbl" style="color:var(--acc)">Organizer controls</div>
+    <button class="btn full" style="margin-top:10px" onclick="openSettingsForm()">Party date, fund &amp; schedule</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="openPaymentSettings()">UPI ID &amp; QR</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="toggleEventStatus()">Status: ${state.eventStatus} — switch</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="state.noticeView='official';switchTab('notices');openNoticeForm()">Publish notice</button>
+    <button class="btn danger full" style="margin-top:8px" onclick="resetAllData()">Reset local data (this phone)</button></div>`
+  : `<div class="card row sm"><span class="mute">Organizer ho?</span><button class="btn s" onclick="toggleRole()">Admin login</button></div>`}
+  <p class="xs mute" style="text-align:center">Shri Balaji College, Pacheri Bari · Batch 2018–21<br>Designed &amp; developed by <b style="color:var(--ink)">Ajay Yadav</b></p>`;
+}
+
+// ============ BOOT ============
+window.onload = function () {
+  try { state.darkMode = localStorage.getItem('sbc_dark_v1') === '1'; } catch (e) {}
+  try { if (sessionStorage.getItem('sbc_admin_ok') === '1') state.isAdmin = true; } catch (e) {}
+  paintShell(); render();
+  const go = async () => {
+    if (window.cloud) startCloud();
+    else { await loadStudentsFile(); chooseIdentity(); render(); }
+  };
+  if (window.cloudReady) go(); else window.addEventListener('cloud-ready', go);
+};
+</script>
 </body>
 </html>
