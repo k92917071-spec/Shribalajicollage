@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Shri Balaji College, Pacheri Bari — Batch 2018–21 Reunion App | Designed by Ajay Yadav</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -11,8 +14,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
-  <script>if (typeof lucide === "undefined") { window.lucide = { createIcons: function () {} }; }</script>
+  <script>
+    (function () {
+      var emoji = { 'qr-code': '▦', 'message-circle': '💬', 'message-square': '💬', 'users': '👥', 'sparkles': '✨', 'sliders': '🎛', 'shield-check': '🛡', 'shield': '🛡', 'share-2': '🔗', 'send': '➤', 'search': '🔍', 'moon': '🌙', 'sun': '☀', 'megaphone': '📢', 'map-pin': '📍', 'layout-grid': '▦', 'indian-rupee': '₹', 'home': '🏠', 'chevron-right': '›', 'check-circle-2': '✅', 'camera': '📷', 'calendar-heart': '📅', 'bell-ring': '🔔', 'bar-chart-2': '📊', 'activity': '📈' };
+      var stub = { createIcons: function () {} };
+      var fallback = { createIcons: function () {
+        document.querySelectorAll('i[data-lucide]').forEach(function (el) {
+          var sp = document.createElement('span');
+          sp.className = el.className + ' inline-flex items-center justify-center leading-none';
+          sp.style.fontSize = '15px';
+          sp.textContent = emoji[el.getAttribute('data-lucide')] || '•';
+          el.parentNode.replaceChild(sp, el);
+        });
+      } };
+      window.lucide = stub;
+      var srcs = ['https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js', 'https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/umd/lucide.min.js', 'https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js'];
+      var i = 0;
+      function next() {
+        if (i >= srcs.length) { window.lucide = fallback; fallback.createIcons(); return; }
+        var sc = document.createElement('script');
+        sc.src = srcs[i++];
+        sc.onload = function () {
+          if (window.lucide && window.lucide !== stub && window.lucide.createIcons) { window.lucide.createIcons(); } else { next(); }
+        };
+        sc.onerror = next;
+        document.head.appendChild(sc);
+      }
+      next();
+    })();
+  </script>
 
   <script>
     tailwind.config = {
@@ -32,89 +62,20 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .phone-bezel {
-      box-shadow: 0 28px 65px -15px rgba(30, 27, 75, 0.38), 0 0 0 10px #0f172a, 0 0 0 12px #334155;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @media (max-width: 640px) {
-      .phone-bezel { box-shadow: none; border-radius: 0 !important; }
-      #phoneFrame { height: calc(100vh - 110px) !important; max-width: 100% !important; }
-    }
+    html, body { height: 100%; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+    #phoneFrame { height: 100vh; height: 100dvh; }
+    input, select, textarea { font-size: 16px; }
     .animate-screen {
       animation: popIn 0.22s ease-out forwards;
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col items-center p-2.5 sm:p-5 selection:bg-indigo-200 selection:text-indigo-950">
+<body class="bg-slate-200 text-slate-900 selection:bg-indigo-200 selection:text-indigo-950">
 
-  <!-- TOP SHOWCASE & TEST CONTROLLER BAR -->
-  <div class="w-full max-w-6xl mb-4 bg-white/95 backdrop-blur-md rounded-2xl p-2.5 sm:px-4 sm:py-3 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-    <!-- Left: College & Creator Identity -->
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-900 text-white flex items-center justify-center font-display font-extrabold text-xs shadow-sm">
-        SBC
-      </div>
-      <div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="font-display font-extrabold text-xs sm:text-sm text-slate-900">Shri Balaji College, Pacheri Bari</span>
-          <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold border border-indigo-200">Batch 2018–2021</span>
-        </div>
-        <p class="text-[11px] text-slate-500">Designed &amp; Developed by <strong class="text-indigo-700 font-bold">Ajay Yadav</strong></p>
-      </div>
-    </div>
-
-    <!-- Center: Mode Switcher (Live App Mode vs UX/UI Design Spec) -->
-    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-      <button id="modeAppBtn" onclick="setShowcaseMode('app')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-xs transition flex items-center gap-1.5">
-        <span>📱</span><span>Live App Mode</span>
-      </button>
-      <button id="modeSpecBtn" onclick="setShowcaseMode('spec')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
-        <span>🎨</span><span>UX/UI Design Spec</span>
-      </button>
-    </div>
-
-    <!-- Right: Role, Language & Theme Quick Toggles -->
-    <div class="flex items-center gap-1.5 text-xs font-semibold">
-      <button id="roleSwitchBtn" onclick="toggleRole()" class="px-2.5 py-1.5 rounded-xl bg-indigo-950 text-amber-300 hover:bg-indigo-900 flex items-center gap-1.5 transition active:scale-95">
-        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-        <span id="roleBtnText">Student View</span>
-      </button>
-      <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold transition">
-        <span id="topLangText">EN / हिं</span>
-      </button>
-      <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Toggle Light/Dark Theme">
-        <i id="topThemeIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
-      </button>
-      <button onclick="resetAllData()" class="px-2 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold transition" title="Reset Demo Data">
-        Reset
-      </button>
-    </div>
-  </div>
-
-  <!-- MAIN WORKSPACE: MOBILE FRAME + OPTIONAL UX/UI DESIGN SPEC PANEL -->
-  <div id="workspaceContainer" class="w-full max-w-6xl flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6">
-
-    <!-- MOBILE DEVICE FRAME (392 x 836px) -->
-    <div class="shrink-0 flex flex-col items-center">
-      <div id="phoneFrame" class="w-full max-w-[392px] h-[810px] sm:h-[836px] bg-slate-50 dark:bg-slate-950 rounded-[44px] phone-bezel overflow-hidden flex flex-col relative transition-colors duration-300">
-
-        <!-- Phone Top Status Bar -->
-        <div class="px-7 pt-3 pb-1.5 flex items-center justify-between text-[11px] font-semibold bg-indigo-950 text-white shrink-0">
-          <span>9:41</span>
-          <div class="w-24 h-4 bg-black rounded-full"></div>
-          <div class="flex items-center gap-1.5">
-            <i data-lucide="signal" class="w-3 h-3"></i>
-            <i data-lucide="wifi" class="w-3 h-3"></i>
-            <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
-          </div>
-        </div>
+  <div id="phoneFrame" class="w-full max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 overflow-hidden flex flex-col relative sm:shadow-2xl transition-colors duration-300">
 
         <!-- Simulated Live Push Notification Banner -->
-        <div id="livePushBanner" class="hidden absolute top-11 left-3 right-3 z-50 bg-slate-900/95 backdrop-blur-md text-white p-3 rounded-2xl shadow-2xl border border-amber-400/60 animate-screen">
+        <div id="livePushBanner" class="hidden absolute top-16 left-3 right-3 z-50 bg-slate-900/95 backdrop-blur-md text-white p-3 rounded-2xl shadow-2xl border border-amber-400/60 animate-screen">
           <div class="flex items-start gap-2.5">
             <div class="w-8 h-8 rounded-xl bg-amber-400 text-indigo-950 flex items-center justify-center shrink-0 font-bold">
               <i data-lucide="bell-ring" class="w-4 h-4"></i>
@@ -131,14 +92,14 @@
         </div>
 
         <!-- App Glassmorphic Header -->
-        <header class="bg-gradient-to-br from-indigo-950 via-indigo-900 to-indigo-950 text-white px-4 pt-2 pb-3.5 rounded-b-3xl shadow-md shrink-0 z-10 border-b border-white/10">
+        <header class="bg-gradient-to-br from-indigo-950 via-indigo-900 to-indigo-950 text-white px-4 pt-[max(env(safe-area-inset-top),14px)] pb-3.5 rounded-b-3xl shadow-md shrink-0 z-10 border-b border-white/10">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-indigo-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow">
                 18·21
               </div>
               <div class="min-w-0">
-                <h1 class="font-display font-extrabold text-[13px] leading-tight truncate">Shri Balaji College, Pacheri Bari</h1>
+                <h1 class="font-display font-extrabold text-[13px] leading-tight line-clamp-2">Shri Balaji College, Pacheri Bari</h1>
                 <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-indigo-200">
                   <span>Batch 2018–21</span>
                   <span>•</span>
@@ -153,6 +114,12 @@
             <div class="flex items-center gap-1.5 shrink-0">
               <button onclick="toggleLanguage()" class="px-2 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-extrabold text-amber-300 border border-white/15">
                 <span id="phoneLangBadge">हिं</span>
+              </button>
+              <button id="themeBtn" onclick="toggleDarkMode()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition" title="Dark / Light">
+                <i data-lucide="moon" class="w-4 h-4"></i>
+              </button>
+              <button id="adminShieldBtn" onclick="toggleRole()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition" title="Admin">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
               </button>
               <button onclick="openQrPassModal()" class="p-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 shadow-sm transition" title="My QR Entry Pass">
                 <i data-lucide="qr-code" class="w-4 h-4"></i>
@@ -171,7 +138,7 @@
         </header>
 
         <!-- Main Scrollable Screen Body -->
-        <main id="screenContent" class="flex-1 overflow-y-auto no-scrollbar px-4 py-3.5 space-y-3.5 pb-20">
+        <main id="screenContent" class="flex-1 overflow-y-auto no-scrollbar px-4 py-3.5 space-y-3.5 pb-6">
           <!-- Injected dynamically -->
         </main>
 
@@ -184,7 +151,7 @@
         </div>
 
         <!-- 5-Tab Thumb-Friendly Bottom Navigation -->
-        <nav class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-2 flex items-center justify-around shrink-0 z-20">
+        <nav class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 pt-2 pb-[max(env(safe-area-inset-bottom),8px)] flex items-center justify-around shrink-0 z-20">
           <button onclick="switchTab('home')" data-tab="home" class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-indigo-600 dark:text-amber-400 font-bold transition">
             <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
             <span class="text-[10px]" data-i18n="tabHome">Home</span>
@@ -216,40 +183,8 @@
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- RIGHT PANEL: COMPLETE UX/UI DESIGN SYSTEM SPEC (Shown in UX/UI Design Spec Mode) -->
-    <aside id="uxSpecContainer" class="hidden w-full max-w-2xl h-[836px] bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden flex-col">
-      <!-- Spec Header -->
-      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-slate-900 text-white p-6 shrink-0">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
-              Production UX/UI Architecture
-            </span>
-            <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">Shri Balaji College, Pacheri Bari</h2>
-            <p class="text-indigo-200 text-xs mt-0.5">Batch 2018–2021 Reunion Web App • Designed &amp; Developed by <strong class="text-amber-300">Ajay Yadav</strong></p>
-          </div>
-        </div>
-
-        <!-- Spec Sub-tabs -->
-        <div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar text-xs">
-          <button onclick="switchSpecSection('tokens')" data-spec="tokens" class="spec-btn px-3.5 py-1.5 rounded-xl bg-amber-400 text-indigo-950 font-bold transition">1. Tokens &amp; Palette</button>
-          <button onclick="switchSpecSection('ia')" data-spec="ia" class="spec-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-indigo-100 hover:bg-white/20 font-semibold transition">2. 5-Tab UX Flow</button>
-          <button onclick="switchSpecSection('privacy')" data-spec="privacy" class="spec-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-indigo-100 hover:bg-white/20 font-semibold transition">3. Privacy &amp; Pure Veg UX</button>
-          <button onclick="switchSpecSection('deploy')" data-spec="deploy" class="spec-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-indigo-100 hover:bg-white/20 font-semibold transition">4. Zero-Code Admin</button>
-        </div>
-      </div>
-
-      <!-- Spec Scrollable Content -->
-      <div id="uxSpecContent" class="flex-1 overflow-y-auto p-6 space-y-5 text-sm text-slate-700">
-        <!-- Populated via JS -->
-      </div>
-    </aside>
-
-  </div>
-
-<script type="module">
+  <script type="module">
     // ===== FIREBASE CONFIG: apni keys yahan paste karein (README/steps dekhein) =====
     const firebaseConfig = {
       apiKey: "PASTE_API_KEY",
@@ -274,6 +209,7 @@
           setStudents: list => fs.setDoc(fs.doc(db, 'app', 'students'), { list: list }),
           setPhoto: (id, data) => fs.setDoc(fs.doc(db, 'photos', String(id)), { data: data }),
           delPhoto: id => fs.deleteDoc(fs.doc(db, 'photos', String(id))),
+          delChat: id => fs.deleteDoc(fs.doc(db, 'chat', String(id))),
           addChat: m => fs.addDoc(fs.collection(db, 'chat'), Object.assign({}, m, { ts: Date.now() }))
         };
       } catch (e) { console.error('Firebase load failed, local mode:', e); }
@@ -568,6 +504,19 @@
       ...saved
     };
 
+    const DEFAULT_AGENDA = [
+      { time: '11:00 AM', text: 'QR Check-In, Tilak Welcome & Tea' },
+      { time: '01:00 PM', text: '100% Pure Veg Rajasthani & Continental Feast' },
+      { time: '03:30 PM', text: 'College Memories Stage, Awards & Group Photo' },
+      { time: '06:00 PM', text: 'Musical Evening, DJ & Souvenir Distribution' }
+    ];
+    if (!state.eventDate) state.eventDate = '2027-02-17T11:00';
+    if (!state.agenda) state.agenda = DEFAULT_AGENDA;
+    function fmtDate() {
+      const d = new Date(state.eventDate);
+      return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
     function persistState() {
       localSave();
       pushCloud();
@@ -585,7 +534,9 @@
           notices: state.notices,
           students: state.students,
           chatMessages: state.chatMessages,
-          expenses: state.expenses
+          expenses: state.expenses,
+          eventDate: state.eventDate,
+          agenda: state.agenda
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
         const mv = {};
@@ -673,26 +624,6 @@
     // ========================================================
     // 2. CORE ACTIONS & INTERACTIONS
     // ========================================================
-    function setShowcaseMode(mode) {
-      state.showcaseMode = mode;
-      const appBtn = document.getElementById('modeAppBtn');
-      const specBtn = document.getElementById('modeSpecBtn');
-      const specPanel = document.getElementById('uxSpecContainer');
-
-      if (mode === 'app') {
-        appBtn.className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-xs transition flex items-center gap-1.5';
-        specBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
-        specPanel.classList.add('hidden');
-        specPanel.classList.remove('flex');
-      } else {
-        specBtn.className = 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-xs transition flex items-center gap-1.5';
-        appBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
-        specPanel.classList.remove('hidden');
-        specPanel.classList.add('flex');
-        renderUxSpec();
-      }
-    }
-
     function switchTab(tab) {
       state.activeTab = tab;
       if (tab === 'chat') {
@@ -716,28 +647,38 @@
     }
 
     function toggleRole() {
-      if (!state.isAdmin) {
-        const pass = window.prompt('Admin Password daalein:');
-        if (pass === null) return;
-        if (pass.trim() !== ADMIN_PASSWORD) {
-          showToast('Galat password! Access denied.');
-          return;
-        }
-      }
-      state.isAdmin = !state.isAdmin;
-      document.getElementById('roleBtnText').textContent = state.isAdmin ? 'Admin (Organizers)' : 'Student View';
-      const strip = document.getElementById('organizerStrip');
-      const dot = document.getElementById('adminIndicatorDot');
-      if (state.isAdmin) {
-        strip.classList.remove('hidden');
-        dot.classList.remove('hidden');
-        showToast('Organizer Admin Mode ON!');
-      } else {
-        strip.classList.add('hidden');
-        dot.classList.add('hidden');
-        showToast('Switched to Student View');
-      }
+      if (!state.isAdmin) { openAdminLogin(); return; }
+      setAdmin(false);
+    }
+
+    function setAdmin(on, silent) {
+      state.isAdmin = on;
+      try { if (on) sessionStorage.setItem('sbc_admin_ok', '1'); else sessionStorage.removeItem('sbc_admin_ok'); } catch (e) {}
+      const shield = document.getElementById('adminShieldBtn');
+      if (shield) shield.className = 'p-2 rounded-xl border transition ' + (on ? 'bg-amber-400 text-indigo-950 border-amber-300' : 'bg-white/10 hover:bg-white/20 text-white border-white/15');
+      document.getElementById('organizerStrip').classList.toggle('hidden', !on);
+      document.getElementById('adminIndicatorDot').classList.toggle('hidden', !on);
+      if (!silent) showToast(on ? 'Admin mode ON — ab aap sab edit kar sakte ho' : 'Admin logout ho gaya');
       renderCurrentTab();
+    }
+
+    function openAdminLogin() {
+      document.getElementById('sheetCard').innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display font-extrabold text-sm text-slate-900 dark:text-white">🛡 Admin Login</h3>
+          <button onclick="closeModal()" class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
+        </div>
+        <input id="adminPassInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Admin password daalein" onkeydown="if(event.key==='Enter') submitAdminLogin()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm dark:text-white" />
+        <p id="adminLoginErr" class="hidden text-[11px] font-bold text-rose-600 mt-1.5">Galat password, dobara try karein.</p>
+        <button onclick="submitAdminLogin()" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Login</button>`;
+      document.getElementById('sheetBackdrop').classList.remove('hidden');
+      setTimeout(function () { const e = document.getElementById('adminPassInput'); if (e) e.focus(); }, 80);
+    }
+
+    function submitAdminLogin() {
+      const e = document.getElementById('adminPassInput');
+      if (e && e.value.trim() === ADMIN_PASSWORD) { closeModal(); setAdmin(true); }
+      else { const er = document.getElementById('adminLoginErr'); if (er) er.classList.remove('hidden'); if (e) { e.value = ''; e.focus(); } }
     }
 
     function toggleLanguage() {
@@ -750,19 +691,20 @@
       showToast(state.lang === 'hi' ? 'भाषा: हिंदी / Hinglish' : 'Language: English');
     }
 
+    function applyDarkMode() {
+      const frame = document.getElementById('phoneFrame');
+      frame.classList.toggle('dark', state.darkMode);
+      document.body.style.background = state.darkMode ? '#020617' : '';
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = '<i data-lucide="' + (state.darkMode ? 'sun' : 'moon') + '" class="w-4 h-4"></i>';
+      lucide.createIcons();
+    }
+
     function toggleDarkMode() {
       state.darkMode = !state.darkMode;
-      const frame = document.getElementById('phoneFrame');
-      const icon = document.getElementById('topThemeIcon');
-      if (state.darkMode) {
-        frame.classList.add('dark');
-        icon.setAttribute('data-lucide', 'sun');
-      } else {
-        frame.classList.remove('dark');
-        icon.setAttribute('data-lucide', 'moon');
-      }
+      try { localStorage.setItem('sbc_dark_v1', state.darkMode ? '1' : '0'); } catch (e) {}
+      applyDarkMode();
       switchTab(state.activeTab);
-      lucide.createIcons();
     }
 
     function showToast(msg) {
@@ -1020,69 +962,173 @@
       return '+91 ' + last10.slice(0, 2) + '••••••' + last10.slice(-2);
     }
 
-    function openAddStudentModal() {
-      if (!state.isAdmin) return;
-      const inp = 'w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white';
+    const INP = 'w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs dark:text-white';
+    function attr(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+    function gv(id) { const e = document.getElementById(id); return e ? e.value : ''; }
+    function fld(id, label, val, type) {
+      return `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">${label}</label><input id="${id}" type="${type || 'text'}" value="${attr(val)}" class="${INP}" />`;
+    }
+    function sel(id, label, val, opts) {
+      return `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">${label}</label><select id="${id}" class="${INP}">${opts.map(o => `<option value="${o[0]}" ${o[0] === val ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>`;
+    }
+    function showSheet(title, body, saveCall, extra) {
       document.getElementById('sheetCard').innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-display font-extrabold text-sm text-slate-900 dark:text-white">➕ Add New Student</h3>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-display font-extrabold text-sm text-slate-900 dark:text-white">${title}</h3>
           <button onclick="closeModal()" class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold">✕</button>
         </div>
-        <div class="space-y-2 max-h-[480px] overflow-y-auto no-scrollbar pr-0.5">
-          <input id="nsName" type="text" placeholder="Full Name *" class="${inp}" />
-          <div class="grid grid-cols-2 gap-2">
-            <select id="nsBatch" class="${inp}">
-              <option value="Math">📐 Math</option>
-              <option value="Bio">🧬 Bio</option>
-            </select>
-            <input id="nsRoll" type="text" placeholder="Roll No (e.g. 18M-045)" class="${inp}" />
-          </div>
-          <input id="nsCity" type="text" placeholder="City / Village" class="${inp}" />
-          <input id="nsProf" type="text" placeholder="Profession / Studying" class="${inp}" />
-          <input id="nsPhone" type="tel" placeholder="Mobile (sirf admin ko dikhega)" class="${inp}" />
-          <input id="nsPhoto" type="text" placeholder="Photo URL ya path (e.g. photos/ajay.jpg) - optional" class="${inp}" />
-          <input id="nsBio" type="text" placeholder="Short bio - optional" class="${inp}" />
-          <div class="grid grid-cols-2 gap-2">
-            <input id="nsFee" type="number" min="0" placeholder="Total Fee" value="${state.perHeadFee || 1500}" class="${inp}" />
-            <input id="nsPaid" type="number" min="0" placeholder="Paid Amount" value="0" class="${inp}" />
-          </div>
-        </div>
-        <button onclick="saveNewStudent()" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Save Student</button>
-      `;
+        <div class="max-h-[430px] overflow-y-auto no-scrollbar pr-0.5">${body}</div>
+        <button onclick="${saveCall}" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Save</button>
+        ${extra || ''}`;
       document.getElementById('sheetBackdrop').classList.remove('hidden');
     }
 
-    function saveNewStudent() {
-      const g = id => (document.getElementById(id) || { value: '' }).value;
-      const name = esc(g('nsName'));
+    function openAddStudentModal() { openStudentForm(null); }
+
+    function openStudentForm(id) {
+      if (!state.isAdmin) return;
+      const st = id == null ? {} : (state.students.find(x => x.id === id) || {});
+      const isNew = id == null || !st.id;
+      const photoVal = (st.photo && st.photo.indexOf('data:') !== 0 && st.photo.indexOf('placehold.co') < 0) ? st.photo : '';
+      showSheet(isNew ? '➕ Add New Student' : '✏️ Edit Student',
+        fld('sfName', 'Full Name *', st.name) +
+        sel('sfBatch', 'Stream', st.batch || 'Math', [['Math', '📐 Math'], ['Bio', '🧬 Bio']]) +
+        fld('sfRoll', 'Roll No', st.rollNo === '-' ? '' : st.rollNo) +
+        fld('sfCity', 'City / Village', st.city === '-' ? '' : st.city) +
+        fld('sfProf', 'Profession / Studying', st.profession) +
+        fld('sfPhone', 'Mobile (sirf admin ko dikhega)', st.phone || '', 'tel') +
+        fld('sfPhoto', 'Photo URL / path (optional)', photoVal) +
+        fld('sfBio', 'Short bio', st.bio) +
+        fld('sfBadge', 'Badge (Organizer, Finance Lead...)', st.badge) +
+        sel('sfRsvp', 'RSVP', st.rsvp || 'maybe', [['going', '🎉 Going'], ['maybe', '🤔 Maybe'], ['no', '🙏 Not coming']]) +
+        fld('sfGuests', 'Guests', st.guests || 0, 'number') +
+        fld('sfFee', 'Total Fee ₹', isNew ? (state.perHeadFee || 1500) : st.feeTotal, 'number') +
+        fld('sfPaid', 'Paid ₹', st.feePaid || 0, 'number') +
+        fld('sfTxn', 'Payment Ref / Note', st.txnRef && st.txnRef !== 'Pending' ? st.txnRef : ''),
+        `saveStudentForm(${isNew ? 'null' : id})`);
+    }
+
+    function saveStudentForm(id) {
+      const name = esc(gv('sfName'));
       if (!name) { showToast('Student ka naam daalein'); return; }
-      const nextId = state.students.reduce((m, s) => Math.max(m, Number(s.id) || 0), 0) + 1;
-      const fee = Math.max(0, Number(g('nsFee')) || 0);
-      const paid = Math.max(0, Math.min(fee, Number(g('nsPaid')) || 0));
-      const phone = esc(g('nsPhone'));
+      const old = id == null ? null : state.students.find(x => x.id === id);
+      const fee = Math.max(0, Number(gv('sfFee')) || 0);
+      const paid = Math.max(0, Math.min(fee, Number(gv('sfPaid')) || 0));
+      const phone = esc(gv('sfPhone'));
+      const photoIn = gv('sfPhoto').trim();
       const st = normalizeStudent({
-        id: nextId,
-        name: name,
-        batch: g('nsBatch'),
-        rollNo: g('nsRoll'),
-        city: g('nsCity'),
-        profession: g('nsProf'),
-        phone: phone,
-        phoneMasked: maskPhone(phone),
-        photo: g('nsPhoto').trim(),
-        bio: g('nsBio'),
-        feeTotal: fee,
-        feePaid: paid,
-        txnRef: paid > 0 ? 'Cash/UPI (Admin)' : 'Pending',
-        rsvp: paid > 0 ? 'going' : 'maybe'
+        id: old ? old.id : state.students.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1,
+        name: name, batch: gv('sfBatch'), rollNo: gv('sfRoll'), city: gv('sfCity'), profession: gv('sfProf'),
+        phone: phone, phoneMasked: phone ? maskPhone(phone) : (old ? old.phoneMasked : ''),
+        photo: photoIn || (old ? old.photo : ''), bio: gv('sfBio'), badge: gv('sfBadge'),
+        rsvp: gv('sfRsvp'), guests: Number(gv('sfGuests')) || 0, feeTotal: fee, feePaid: paid,
+        txnRef: gv('sfTxn').trim() || (paid > 0 ? 'Cash/UPI (Admin)' : 'Pending')
       }, state.students.length);
-      if (!g('nsPhoto').trim()) st.photo = 'https://placehold.co/240x240/4F46E5/FFFFFF?text=' + encodeURIComponent(name.slice(0, 2));
-      state.students.push(st);
+      if (old) state.students[state.students.indexOf(old)] = st; else state.students.push(st);
       localStorage.setItem(DIRTY_KEY, '1');
       persistState();
       closeModal();
       renderCurrentTab();
-      showToast(name + ' add ho gaya!');
+      showToast(name + (old ? ' update ho gaya!' : ' add ho gaya!'));
+    }
+
+    // ---- Notices ----
+    function openNoticeForm(id) {
+      const n = state.notices.find(x => x.id === id); if (!n) return;
+      showSheet('✏️ Edit Notice',
+        fld('nfTag', 'Tag', n.tag) + fld('nfTitle', 'Title', n.title) +
+        `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">Details</label><textarea id="nfBody" rows="4" class="${INP}">${attr(n.body)}</textarea>` +
+        fld('nfAuthor', 'By', n.author), `saveNotice(${id})`);
+    }
+    function saveNotice(id) {
+      const n = state.notices.find(x => x.id === id); if (!n) return;
+      const title = clean(gv('nfTitle')), body = clean(gv('nfBody'));
+      if (!title || !body) { showToast('Title aur details zaroori hain'); return; }
+      n.tag = clean(gv('nfTag')) || 'NOTICE'; n.title = n.titleHi = title; n.body = n.bodyHi = body; n.author = clean(gv('nfAuthor')) || n.author;
+      persistState(); closeModal(); renderCurrentTab(); showToast('Notice update ho gaya');
+    }
+    function deleteNotice(id) {
+      if (!window.confirm('Ye notice delete karna hai?')) return;
+      state.notices = state.notices.filter(x => x.id !== id);
+      persistState(); renderCurrentTab(); showToast('Notice delete ho gaya');
+    }
+    function deleteComment(nid, cid) {
+      const n = state.notices.find(x => x.id === nid); if (!n) return;
+      n.comments = n.comments.filter(c => c.id !== cid);
+      persistState(); renderCurrentTab();
+    }
+
+    // ---- Polls ----
+    function openPollForm(pid) {
+      const p = state.polls.find(x => x.id === pid); if (!p) return;
+      const opts = p.options.map((o, i) => fld('pfL' + i, 'Option ' + (i + 1), o.label) + fld('pfV' + i, 'Votes (option ' + (i + 1) + ')', o.votes, 'number')).join('');
+      showSheet('✏️ Edit Poll', fld('pfQ', 'Question', p.question) + opts + fld('pfNew', 'Naya option jodein (optional)', ''), `savePoll('${pid}')`,
+        `<button onclick="deletePoll('${pid}')" class="mt-2 w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">🗑 Delete Poll</button>`);
+    }
+    function savePoll(pid) {
+      const p = state.polls.find(x => x.id === pid); if (!p) return;
+      const q = clean(gv('pfQ')); if (!q) { showToast('Question likhein'); return; }
+      p.question = p.questionHi = q;
+      p.options.forEach((o, i) => { o.label = clean(gv('pfL' + i)) || o.label; o.votes = Math.max(0, Number(gv('pfV' + i)) || 0); });
+      const extra = clean(gv('pfNew'));
+      if (extra) p.options.push({ id: 'o_' + Date.now(), label: extra, votes: 0, voted: false });
+      persistState(); closeModal(); renderCurrentTab(); showToast('Poll update ho gaya');
+    }
+    function deletePoll(pid) {
+      if (!window.confirm('Ye poll delete karna hai?')) return;
+      state.polls = state.polls.filter(x => x.id !== pid);
+      persistState(); closeModal(); renderCurrentTab();
+    }
+
+    // ---- Expenses ----
+    function openExpenseForm(i) {
+      const ex = i >= 0 ? state.expenses[i] : { title: '', amount: '', status: 'Planned' };
+      showSheet(i >= 0 ? '✏️ Edit Expense' : '➕ Add Expense',
+        fld('xfTitle', 'Title', ex.title) + fld('xfAmt', 'Amount ₹', ex.amount, 'number') +
+        sel('xfStatus', 'Status', ex.status, [['Paid', 'Paid'], ['Booked', 'Booked'], ['Planned', 'Planned']]), `saveExpense(${i})`,
+        i >= 0 ? `<button onclick="deleteExpense(${i})" class="mt-2 w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">🗑 Delete Expense</button>` : '');
+    }
+    function saveExpense(i) {
+      const title = clean(gv('xfTitle')); if (!title) { showToast('Title likhein'); return; }
+      const ex = { title: title, amount: Math.max(0, Number(gv('xfAmt')) || 0), status: gv('xfStatus') };
+      if (i >= 0) state.expenses[i] = ex; else state.expenses.push(ex);
+      persistState(); closeModal(); renderCurrentTab(); showToast('Expense save ho gaya');
+    }
+    function deleteExpense(i) {
+      if (!window.confirm('Ye expense delete karna hai?')) return;
+      state.expenses.splice(i, 1);
+      persistState(); closeModal(); renderCurrentTab();
+    }
+
+    // ---- Event date, fund & schedule ----
+    function openSettingsForm() {
+      const ag = state.agenda.map(a => a.time + ' | ' + a.text).join('\n');
+      showSheet('⚙ Event, Fund & Schedule',
+        fld('stDate', 'Event Date & Time', state.eventDate, 'datetime-local') +
+        fld('stTarget', 'Target Fund ₹', state.targetFund, 'number') +
+        fld('stFee', 'Per Head Fee ₹', state.perHeadFee, 'number') +
+        fld('stBase', 'Pehle se jama (offline) ₹', state.baseHistoricalFund, 'number') +
+        `<label class="block text-[10px] font-bold text-slate-500 mt-1.5 mb-0.5">Schedule (har line: samay | kaam)</label><textarea id="stAgenda" rows="5" class="${INP}">${attr(ag)}</textarea>`, 'saveSettings()');
+    }
+    function saveSettings() {
+      const d = gv('stDate'); if (d) state.eventDate = d;
+      state.targetFund = Math.max(1, Number(gv('stTarget')) || state.targetFund);
+      state.perHeadFee = Math.max(0, Number(gv('stFee')) || 0);
+      state.baseHistoricalFund = Math.max(0, Number(gv('stBase')) || 0);
+      const lines = gv('stAgenda').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+        const k = l.indexOf('|');
+        return k < 0 ? { time: '', text: clean(l) } : { time: clean(l.slice(0, k)), text: clean(l.slice(k + 1)) };
+      });
+      if (lines.length) state.agenda = lines;
+      persistState(); closeModal(); renderCurrentTab(); showToast('Settings save ho gayi');
+    }
+
+    // ---- Chat moderation ----
+    function deleteChatMsg(id) {
+      if (!state.isAdmin) return;
+      if (window.cloud) { cloud.delChat(id).catch(() => showToast('Delete nahi hua')); return; }
+      state.chatMessages = state.chatMessages.filter(m => String(m.id) !== String(id));
+      persistState(); renderCurrentTab();
     }
 
     function deleteStudent(id) {
@@ -1146,7 +1192,7 @@
       if (!window.cloud || !cloudLoaded.meta || !cloudLoaded.students) return;
       cloud.setMeta(J({
         eventStatus: state.eventStatus, perHeadFee: state.perHeadFee, targetFund: state.targetFund,
-        baseHistoricalFund: state.baseHistoricalFund, expenses: state.expenses, notices: state.notices,
+        baseHistoricalFund: state.baseHistoricalFund, expenses: state.expenses, notices: state.notices, eventDate: state.eventDate, agenda: state.agenda,
         polls: state.polls.map(p => Object.assign({}, p, { options: p.options.map(o => ({ id: o.id, label: o.label, votes: o.votes })) }))
       })).catch(() => showToast('Cloud sync fail (internet check karein)'));
       if (state.isAdmin || window._studentsTouched) {
@@ -1180,7 +1226,7 @@
         let myVotes = {};
         try { myVotes = JSON.parse(localStorage.getItem(VOTE_KEY) || '{}'); } catch (e) {}
         if (m) {
-          ['eventStatus', 'perHeadFee', 'targetFund', 'baseHistoricalFund', 'expenses', 'notices'].forEach(k => { if (m[k] !== undefined) state[k] = m[k]; });
+          ['eventStatus', 'perHeadFee', 'targetFund', 'baseHistoricalFund', 'expenses', 'notices', 'eventDate', 'agenda'].forEach(k => { if (m[k] !== undefined) state[k] = m[k]; });
           if (m.polls) state.polls = m.polls.map(p => Object.assign({}, p, { options: p.options.map(o => Object.assign({}, o, { voted: myVotes[p.id] === o.id })) }));
           localSave();
         }
@@ -1253,7 +1299,7 @@
     function shareInviteWhatsApp() {
       const msg = encodeURIComponent(
         `🎓 *Shri Balaji College, Pacheri Bari — Batch 2018–2021 Reunion!*\n` +
-        `📅 Target Date: 17 Feb 2027 (${state.eventStatus})\n` +
+        `📅 Target Date: ${fmtDate()} (${state.eventStatus})\n` +
         `🥗 100% Pure Veg Gala Menu • Safe Batch Chat • Live Polls\n\n` +
         `Apna RSVP aur Photo update karein!\n_App Designed & Developed by Ajay Yadav_`
       );
@@ -1294,7 +1340,7 @@
 
     // --- TAB 1: HOME ---
     function renderHome() {
-      const eventDate = new Date('2027-02-17T11:00:00');
+      const eventDate = new Date(state.eventDate || '2027-02-17T11:00');
       const nowDate = new Date();
       const diff = Math.max(0, eventDate - nowDate);
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1386,7 +1432,7 @@
             const totalVotes = poll.options.reduce((s, o) => s + o.votes, 0);
             return `
               <div class="space-y-2 pb-3 border-b border-slate-100 dark:border-slate-800 last:border-0 last:pb-0">
-                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">${state.lang === 'hi' ? (poll.questionHi || poll.question) : poll.question}</p>
+                <div class="flex items-start justify-between gap-2"><p class="text-xs font-bold text-slate-800 dark:text-slate-100">${state.lang === 'hi' ? (poll.questionHi || poll.question) : poll.question}</p>${state.isAdmin ? `<button onclick="openPollForm('${poll.id}')" class="shrink-0 px-2 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-[10px] font-bold">✏️ Edit</button>` : ''}</div>
                 ${poll.options.map(opt => {
                   const pct = totalVotes ? Math.round((opt.votes / totalVotes) * 100) : 0;
                   return `
@@ -1430,6 +1476,7 @@
                     <span class="px-2 py-0.5 rounded-md bg-indigo-950 text-amber-300 text-[9px] font-extrabold">${n.tag}</span>
                     <span class="text-[10px] text-slate-400">${n.time}</span>
                   </div>
+                  ${state.isAdmin ? `<div class="flex gap-1.5"><button onclick="openNoticeForm(${n.id})" class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-[10px] font-bold">✏️ Edit</button><button onclick="deleteNotice(${n.id})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold">🗑 Delete</button></div>` : ''}
                   <h3 class="font-bold text-xs text-slate-900 dark:text-white">${state.lang === 'hi' ? n.titleHi : n.title}</h3>
                   <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${state.lang === 'hi' ? n.bodyHi : n.body}</p>
 
@@ -1447,7 +1494,7 @@
                           <div class="bg-white dark:bg-slate-900 p-2 rounded-xl text-[11px] border border-slate-100 dark:border-slate-800">
                             <div class="flex items-center justify-between">
                               <span class="font-bold text-slate-800 dark:text-slate-200">${c.author} <span class="text-[9px] px-1.5 py-0.2 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">${c.batch}</span></span>
-                              <span class="text-[9px] text-slate-400">${c.time}</span>
+                              <span class="text-[9px] text-slate-400">${c.time}${state.isAdmin ? ` <button onclick="deleteComment(${n.id}, ${c.id})" class="text-rose-600 font-bold">✕</button>` : ''}</span>
                             </div>
                             <p class="text-slate-600 dark:text-slate-300 mt-0.5">${c.text}</p>
                           </div>
@@ -1602,7 +1649,7 @@
                   <div class="px-3 py-2 rounded-2xl text-xs leading-relaxed ${msg.isMe ? 'bg-indigo-600 text-white rounded-tr-xs' : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 rounded-tl-xs'}">
                     ${msg.text}
                   </div>
-                  <span class="text-[9px] text-slate-400 mt-0.5 px-1">${msg.time}</span>
+                  <span class="text-[9px] text-slate-400 mt-0.5 px-1">${msg.time}${state.isAdmin ? ` <button onclick="deleteChatMsg('${msg.id}')" class="text-rose-600 font-bold">✕ delete</button>` : ''}</span>
                 </div>
               </div>
             `).join('')}
@@ -1676,10 +1723,11 @@
             <div class="space-y-1.5 text-xs">
               ${state.expenses.map(ex => `
                 <div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
-                  <span class="text-slate-600 dark:text-slate-300 truncate pr-2">${ex.title}</span>
-                  <span class="font-bold text-slate-900 dark:text-white shrink-0">₹${ex.amount.toLocaleString('en-IN')}</span>
+                  <span class="text-slate-600 dark:text-slate-300 truncate pr-2">${ex.title} <span class="text-[9px] text-slate-400">(${ex.status || ''})</span></span>
+                  <span class="font-bold text-slate-900 dark:text-white shrink-0">₹${Number(ex.amount || 0).toLocaleString('en-IN')} ${state.isAdmin ? `<button onclick="openExpenseForm(${state.expenses.indexOf(ex)})" class="ml-1 text-indigo-600">✏️</button>` : ''}</span>
                 </div>
               `).join('')}
+              ${state.isAdmin ? `<button onclick="openExpenseForm(-1)" class="w-full mt-1 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">➕ Add Expense</button>` : ''}
             </div>
           </div>
 
@@ -1781,16 +1829,13 @@
           <!-- Event Day Agenda & Maps -->
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="font-display font-bold text-xs text-slate-900 dark:text-white">17 Feb 2027 Schedule</h3>
+              <h3 class="font-display font-bold text-xs text-slate-900 dark:text-white">${fmtDate()} Schedule</h3>
               <a href="https://maps.google.com/?q=Pacheri+Bari+Rajasthan" target="_blank" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1">
                 <i data-lucide="map-pin" class="w-3 h-3"></i> Google Maps ↗
               </a>
             </div>
             <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-              <p><strong class="text-indigo-600 dark:text-amber-400">11:00 AM:</strong> QR Check-In, Tilak Welcome &amp; Tea</p>
-              <p><strong class="text-indigo-600 dark:text-amber-400">01:00 PM:</strong> 100% Pure Veg Rajasthani &amp; Continental Feast</p>
-              <p><strong class="text-indigo-600 dark:text-amber-400">03:30 PM:</strong> College Memories Stage, Awards &amp; Group Photo</p>
-              <p><strong class="text-indigo-600 dark:text-amber-400">06:00 PM:</strong> Musical Evening, DJ &amp; Souvenir Distribution</p>
+              ${state.agenda.map(a => `<p><strong class="text-indigo-600 dark:text-amber-400">${a.time}:</strong> ${a.text}</p>`).join('')}
             </div>
           </div>
 
@@ -1806,6 +1851,8 @@
                   Status: ${state.eventStatus} ↻
                 </button>
               </div>
+
+              <button onclick="openSettingsForm()" class="w-full py-2 rounded-xl bg-indigo-950 text-amber-300 font-bold text-xs">⚙ Event Date, Fund &amp; Schedule Edit</button>
 
               <!-- Publish Notice -->
               <div class="space-y-1.5 pt-2 border-t border-amber-200 dark:border-slate-800">
@@ -1836,6 +1883,8 @@
                   Launch Poll on Home
                 </button>
               </div>
+
+              <button onclick="resetAllData()" class="w-full py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 font-bold text-[11px]">Reset Local Data (is phone ka)</button>
             </div>
           ` : `
             <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-3 flex items-center justify-between text-xs">
@@ -1942,6 +1991,7 @@
               <button onclick="setStudentPaidAmount(${st.id}, 1000)" class="flex-1 py-1.5 rounded-lg bg-amber-500 text-indigo-950 text-[11px] font-bold">₹1,000 Part</button>
               <button onclick="setStudentPaidAmount(${st.id}, 0)" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">₹0</button>
             </div>
+            <button onclick="openStudentForm(${st.id})" class="w-full py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">✏️ Edit All Details</button>
             <button onclick="deleteStudent(${st.id})" class="w-full py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold">🗑 Delete This Student</button>
           </div>
         ` : ''}
@@ -2048,121 +2098,13 @@
       showToast('UPI ID copied!');
     }
 
-    // ========================================================
-    // 5. UX/UI DESIGN SPEC PANEL RENDERER
-    // ========================================================
-    function switchSpecSection(sec) {
-      state.specSection = sec;
-      document.querySelectorAll('.spec-btn').forEach(b => {
-        const active = b.dataset.spec === sec;
-        b.className = active
-          ? 'spec-btn px-3.5 py-1.5 rounded-xl bg-amber-400 text-indigo-950 font-bold transition'
-          : 'spec-btn px-3.5 py-1.5 rounded-xl bg-white/10 text-indigo-100 hover:bg-white/20 font-semibold transition';
-      });
-      renderUxSpec();
-    }
-
-    function renderUxSpec() {
-      const box = document.getElementById('uxSpecContent');
-      if (state.specSection === 'tokens') {
-        box.innerHTML = `
-          <section class="space-y-2.5">
-            <h3 class="font-display font-bold text-base text-slate-900">1. Collegiate &amp; Celebratory Design Tokens</h3>
-            <p class="text-xs text-slate-500">Tailored for Shri Balaji College, Pacheri Bari (Batch 2018–2021) with high outdoor sunlight legibility and 100% Pure Veg semantic color coding.</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-3 rounded-2xl border border-slate-200 space-y-1">
-                <div class="h-11 rounded-xl bg-[#4F46E5]"></div>
-                <p class="font-bold text-xs">Collegiate Indigo</p>
-                <code class="text-[11px] text-slate-500">#4F46E5 • Primary</code>
-              </div>
-              <div class="p-3 rounded-2xl border border-slate-200 space-y-1">
-                <div class="h-11 rounded-xl bg-[#059669]"></div>
-                <p class="font-bold text-xs">Pure Veg &amp; Paid</p>
-                <code class="text-[11px] text-slate-500">#059669 • Emerald</code>
-              </div>
-              <div class="p-3 rounded-2xl border border-slate-200 space-y-1">
-                <div class="h-11 rounded-xl bg-[#D97706]"></div>
-                <p class="font-bold text-xs">Tentative / Polls</p>
-                <code class="text-[11px] text-slate-500">#D97706 • Amber</code>
-              </div>
-              <div class="p-3 rounded-2xl border border-slate-200 space-y-1">
-                <div class="h-11 rounded-xl bg-[#0F172A]"></div>
-                <p class="font-bold text-xs">Dark Surface</p>
-                <code class="text-[11px] text-slate-500">#0F172A • Slate-900</code>
-              </div>
-            </div>
-          </section>
-
-          <section class="space-y-2">
-            <h3 class="font-display font-bold text-base text-slate-900">2. Typography &amp; Bilingual Devanagari Pairing</h3>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-              <p><strong>Headings &amp; Counters:</strong> <code>Plus Jakarta Sans</code> (700/800) for countdowns, ₹ rupee totals, and college titles.</p>
-              <p><strong>Body &amp; Bilingual Hindi:</strong> <code>Inter</code> paired with <code>Noto Sans Devanagari</code> so switching between English and Hindi/Hinglish never shifts line heights.</p>
-            </div>
-          </section>
-        `;
-      } else if (state.specSection === 'ia') {
-        box.innerHTML = `
-          <section class="space-y-2.5">
-            <h3 class="font-display font-bold text-base text-slate-900">Thumb-Zone 5-Tab Information Architecture</h3>
-            <div class="space-y-2 text-xs">
-              <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
-                <strong class="text-indigo-950">1. Home:</strong> Live 17 Feb 2027 countdown, Tentative/Confirmed badge, 1-tap RSVP (with fixed 🥗 100% Pure Veg badge), Date/Venue Polls, and Notice Board with live comment threads.
-              </div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900">2. Students (Scoped Math / Bio Filter):</strong> Stream filter pills (All / 📐 Math / 🧬 Bio) appear exclusively here so the directory is organized by stream while keeping the rest of the app unified. Tapping any card opens a bottom sheet with real photo upload and ₹ fee ledger.
-              </div>
-              <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
-                <strong class="text-emerald-950">3. Chat (Number-Free Safe Group):</strong> Unified Math + Bio batch chat where mobile numbers are completely hidden—only name, profile photo, and stream tag are shown.
-              </div>
-              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900">4. Funds:</strong> Total Collected vs Still Needed progress meter toward ₹75,000, UPI QR payment modal, and student-by-student ₹ Paid / Due ledger.
-              </div>
-              <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
-                <strong class="text-amber-950">5. Track+:</strong> Confirmed students, total Pure Veg catering plates, personal QR Entry Pass, Event Agenda, and Organizer Admin Panel.
-              </div>
-            </div>
-          </section>
-        `;
-      } else if (state.specSection === 'privacy') {
-        box.innerHTML = `
-          <section class="space-y-2.5">
-            <h3 class="font-display font-bold text-base text-slate-900">Privacy-First Chat &amp; 100% Pure Veg Design</h3>
-            <ul class="space-y-2.5 text-xs">
-              <li class="p-3.5 rounded-2xl border border-slate-200">
-                <strong class="text-indigo-900 block mb-1">Zero Phone Number Leakage</strong>
-                Unlike WhatsApp groups where every member's phone number is exposed, the built-in <strong>Chat</strong> tab displays only verified student names, profile photos, and Math/Bio stream tags. Phone numbers in the directory remain masked (<code>+91 98••••••10</code>).
-              </li>
-              <li class="p-3.5 rounded-2xl border border-slate-200">
-                <strong class="text-emerald-800 block mb-1">100% Pure Veg Enforced Across All Flows</strong>
-                All non-veg toggles are removed. Every RSVP automatically adds to the <strong>Pure Veg Plates</strong> counter in <code>Track+</code> so organizers get an exact catering headcount.
-              </li>
-            </ul>
-          </section>
-        `;
-      } else {
-        box.innerHTML = `
-          <section class="space-y-2.5">
-            <h3 class="font-display font-bold text-base text-slate-900">Zero-Code Admin Panel &amp; Production Stack</h3>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-              <p><strong>Designed &amp; Developed by Ajay Yadav</strong> for <strong>Shri Balaji College, Pacheri Bari (Batch 2018–2021)</strong>.</p>
-              <p>Organizers (the 2–4 coordination leads) can toggle <strong>Admin (Organizers)</strong> mode from the top bar to:</p>
-              <ul class="list-disc pl-5 space-y-1 text-slate-600">
-                <li>Switch event status from <strong>Tentative</strong> to <strong>Confirmed</strong>.</li>
-                <li>Broadcast new official announcements with live push notification banners.</li>
-                <li>Create new polls that immediately appear on every student's Home tab.</li>
-                <li>Update individual student ₹ contributions in one tap.</li>
-              </ul>
-            </div>
-          </section>
-        `;
-      }
-    }
-
     // Boot Application
     window.onload = function () {
+      try { state.darkMode = localStorage.getItem('sbc_dark_v1') === '1'; } catch (e) {}
+      applyDarkMode();
+      try { if (sessionStorage.getItem('sbc_admin_ok') === '1') state.isAdmin = true; } catch (e) {}
       switchTab('home');
-      renderUxSpec();
+      if (state.isAdmin) setAdmin(true, true);
       lucide.createIcons();
       if (window.cloudReady) { if (window.cloud) startCloud(); else loadStudentsFile(); }
       else window.addEventListener('cloud-ready', function () { if (window.cloud) startCloud(); else loadStudentsFile(); });
